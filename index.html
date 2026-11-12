@@ -165,6 +165,13 @@
             width: 100%;
         }
 
+        /* Track switcher: Automation | Marketing */
+        .track-switch { display: inline-flex; padding: 4px; border: 1px solid var(--border); border-radius: 9999px; background: rgba(255, 255, 255, 0.03); }
+        .track-switch a { padding: 0.45rem 1rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--text-muted); transition: all 0.3s; white-space: nowrap; }
+        .track-switch a:hover { color: var(--text); }
+        .track-switch a.active { background: var(--accent); color: var(--primary); }
+        @media (max-width: 760px) { .nav-links { display: none; } }
+
         /* Hero Section */
         .hero {
             min-height: 100vh;
@@ -1026,6 +1033,10 @@
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <div class="track-switch" aria-label="Portfolio track">
+                <a href="index.html" class="active" aria-current="page">Automation</a>
+                <a href="marketing.html">Marketing</a>
+            </div>
         </div>
     </nav>
 
@@ -1064,6 +1075,7 @@
                         View Projects
                         <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                     </a>
+                    <a href="marketing.html" class="btn btn-secondary">Marketing Results</a>
                     <a href="#contact" class="btn btn-secondary">Get In Touch</a>
                 </div>
             </div>

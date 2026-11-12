@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christian Emmanuelle Agustin | Performance Marketing &amp; Media Buying</title>
+    <meta name="description" content="Performance marketing track record of Christian Emmanuelle Agustin: Meta and TikTok ads, lead generation, webinar funnels and ecommerce growth across Singapore, Hong Kong and the Philippines.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0e27;
+            --secondary: #1e293b;
+            --accent: #06b6d4;
+            --accent-glow: #06b6d440;
+            --gold: #fbbf24;
+            --gold-soft: rgba(251, 191, 36, 0.12);
+            --green: #34d399;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --glass: rgba(30, 41, 59, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--primary); color: var(--text); overflow-x: hidden; cursor: none; line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; line-height: 1.15; }
+        a { color: inherit; }
+
+        /* Cursor */
+        .cursor { width: 20px; height: 20px; border: 2px solid var(--gold); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: transform 0.15s ease-out; mix-blend-mode: difference; }
+        .cursor-follower { width: 40px; height: 40px; background: rgba(251, 191, 36, 0.25); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transition: transform 0.3s ease-out; }
+        .cursor.hover { transform: scale(1.5); background: rgba(251, 191, 36, 0.3); }
+        @media (pointer: coarse) { .cursor, .cursor-follower { display: none !important; } body { cursor: auto !important; } }
+
+        .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--accent)); z-index: 10000; width: 0; }
+
+        /* Nav */
+        nav { position: fixed; top: 0; width: 100%; padding: 1.1rem 0; z-index: 1000; background: rgba(10, 14, 39, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 3rem; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, var(--gold), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; letter-spacing: -1px; }
+        .nav-links { display: flex; gap: 2.25rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 0.9rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--text); }
+
+        /* Track switcher: Automation | Marketing */
+        .track-switch { display: inline-flex; padding: 4px; border: 1px solid var(--border); border-radius: 9999px; background: rgba(255, 255, 255, 0.03); }
+        .track-switch a { padding: 0.45rem 1rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--text-muted); transition: all 0.3s; white-space: nowrap; }
+        .track-switch a:hover { color: var(--text); }
+        .track-switch a.active { background: var(--gold); color: var(--primary); }
+
+        /* Layout */
+        section { padding: 7rem 0; position: relative; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
+        .section-tag { display: inline-block; padding: 0.45rem 1rem; background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 9999px; color: var(--gold); font-size: 0.8rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 2px; }
+        h2 { font-size: 2.75rem; margin-bottom: 1rem; background: linear-gradient(135deg, #fff 0%, var(--text-muted) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .section-header { margin-bottom: 3.5rem; }
+        .section-subtitle { color: var(--text-muted); font-size: 1.15rem; max-width: 640px; }
+
+        /* Hero */
+        .hero { padding: 11rem 0 5rem; background: radial-gradient(ellipse at 80% 0%, rgba(251, 191, 36, 0.12), transparent 55%), radial-gradient(ellipse at 0% 100%, rgba(6, 182, 212, 0.08), transparent 50%); border-bottom: 1px solid var(--border); }
+        .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 9999px; font-size: 0.85rem; color: var(--gold); margin-bottom: 1.75rem; }
+        .hero h1 { font-size: 4.25rem; letter-spacing: -2px; margin-bottom: 1.25rem; background: linear-gradient(135deg, #fff 0%, var(--gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; max-width: 900px; }
+        .hero-lead { font-size: 1.25rem; color: var(--text-muted); max-width: 720px; margin-bottom: 3rem; }
+        .hero-lead strong { color: var(--text); font-weight: 600; }
+
+        .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+        .stat-card { background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem 1.5rem; backdrop-filter: blur(10px); transition: all 0.3s; }
+        .stat-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+        .stat-number { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 2.6rem; font-weight: 700; color: var(--gold); line-height: 1.1; margin-bottom: 0.4rem; }
+        .stat-label { color: var(--text); font-weight: 600; font-size: 0.95rem; display: block; }
+        .stat-context { color: var(--text-muted); font-size: 0.85rem; display: block; margin-top: 0.35rem; }
+
+        /* Before / after bars */
+        .shift-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .shift-card { background: var(--glass); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; }
+        .shift-card h3 { font-size: 1.15rem; margin-bottom: 0.35rem; }
+        .shift-card .shift-sub { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.75rem; }
+        .bar-row { margin-bottom: 1.1rem; }
+        .bar-meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+        .bar-meta b { color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: 1rem; }
+        .bar-track { height: 12px; background: rgba(255, 255, 255, 0.06); border-radius: 9999px; overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 9999px; width: 0; transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .bar-fill.before { background: rgba(148, 163, 184, 0.55); }
+        .bar-fill.after { background: linear-gradient(90deg, var(--gold), #f59e0b); }
+        .shift-card.active .bar-fill { width: var(--w); }
+        .shift-delta { margin-top: 1.25rem; display: inline-block; padding: 0.35rem 0.8rem; border-radius: 8px; background: rgba(52, 211, 153, 0.12); color: var(--green); font-weight: 700; font-size: 0.875rem; }
+
+        /* Campaign case cards */
+        .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .case-card { background: var(--glass); border: 1px solid var(--border); border-radius: 20px; padding: 2.25rem; position: relative; overflow: hidden; transition: all 0.3s; display: flex; flex-direction: column; }
+        .case-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--accent)); opacity: 0.7; }
+        .case-card:hover { border-color: var(--gold); transform: translateY(-6px); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3); }
+        .case-card.wide { grid-column: 1 / -1; }
+        .case-kicker { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+        .chip { padding: 0.25rem 0.75rem; border-radius: 6px; font-size: 0.78rem; font-weight: 600; background: rgba(6, 182, 212, 0.1); color: var(--accent); }
+        .chip.gold { background: var(--gold-soft); color: var(--gold); }
+        .case-card h3 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+        .case-client { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
+        .case-headline { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+        .case-headline .big { font-family: 'Space Grotesk', sans-serif; font-size: 3rem; font-weight: 700; color: var(--gold); line-height: 1; }
+        .case-headline .big-label { color: var(--text-muted); font-size: 0.95rem; max-width: 260px; }
+        .case-card ul { list-style: none; color: var(--text-muted); }
+        .case-card li { padding-left: 1.4rem; position: relative; margin-bottom: 0.6rem; }
+        .case-card li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 2px; background: var(--gold); transform: rotate(45deg); }
+        .case-card li b { color: var(--text); font-weight: 600; }
+        .mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0.5rem 0 1.5rem; }
+        .mini-stat { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+        .mini-stat b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; color: var(--gold); line-height: 1.1; }
+        .mini-stat span { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* Playbook flow */
+        .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+        .flow-step { position: relative; padding: 0 0.75rem; text-align: center; }
+        .flow-step::after { content: ''; position: absolute; top: 34px; left: calc(50% + 34px); right: calc(-50% + 34px); height: 2px; background: linear-gradient(90deg, var(--gold), rgba(251, 191, 36, 0.2)); }
+        .flow-step:last-child::after { display: none; }
+        .flow-icon { width: 68px; height: 68px; margin: 0 auto 1.25rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--gold-soft); border: 1px solid var(--gold); color: var(--gold); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem; position: relative; z-index: 1; }
+        .flow-step h4 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+        .flow-step p { font-size: 0.88rem; color: var(--text-muted); }
+        .flow-note { margin-top: 3rem; background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(6, 182, 212, 0.06)); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem 2rem; color: var(--text-muted); }
+        .flow-note strong { color: var(--gold); }
+
+        /* Channels */
+        .channels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .channel-card { background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; transition: all 0.3s; }
+        .channel-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+        .channel-card h3 { font-size: 1.15rem; color: var(--gold); margin-bottom: 1rem; }
+        .tag-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .tag { padding: 0.4rem 0.85rem; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; }
+
+        /* Timeline */
+        .timeline { position: relative; padding-left: 3rem; }
+        .timeline::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 2px; background: linear-gradient(180deg, var(--gold), var(--accent)); }
+        .timeline-item { position: relative; margin-bottom: 2rem; padding: 2rem; background: var(--glass); border: 1px solid var(--border); border-radius: 16px; transition: all 0.3s; }
+        .timeline-item:hover { border-color: var(--gold); transform: translateX(8px); }
+        .timeline-item::before { content: ''; position: absolute; left: -3.4rem; top: 2.4rem; width: 12px; height: 12px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 20px var(--gold); }
+        .timeline-date { color: var(--gold); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem; }
+        .timeline-item h3 { font-size: 1.4rem; margin-bottom: 0.35rem; }
+        .timeline-company { color: var(--accent); margin-bottom: 1rem; }
+        .timeline-item ul { color: var(--text-muted); margin-left: 1.25rem; }
+        .timeline-item li { margin-bottom: 0.45rem; }
+
+        /* Contact */
+        .contact { background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%); text-align: center; }
+        .contact h2 { font-size: 3.25rem; }
+        .contact-sub { color: var(--text-muted); font-size: 1.15rem; max-width: 680px; margin: 0 auto 2.5rem; }
+        .contact-links { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 3rem; }
+        .contact-link { padding: 1.25rem 2.25rem; background: var(--glass); border: 1px solid var(--border); border-radius: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.85rem; font-weight: 600; transition: all 0.3s; }
+        .contact-link:hover { border-color: var(--gold); transform: translateY(-4px); }
+        .cross-track { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--accent); text-decoration: none; font-weight: 600; border-bottom: 1px dashed rgba(6, 182, 212, 0.5); padding-bottom: 2px; }
+        .cross-track:hover { color: var(--text); }
+        .footnote { color: var(--text-muted); font-size: 0.8rem; margin-top: 2.5rem; opacity: 0.8; }
+
+        footer { text-align: center; padding: 2.5rem 0; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Reveal */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 1080px) {
+            .nav-links { display: none; }
+            .stat-row { grid-template-columns: repeat(2, 1fr); }
+            .shift-grid { grid-template-columns: 1fr; }
+            .channels-grid { grid-template-columns: repeat(2, 1fr); }
+            .flow { grid-template-columns: 1fr; gap: 1.5rem; }
+            .flow-step { display: grid; grid-template-columns: 68px 1fr; gap: 1.25rem; text-align: left; padding: 0; align-items: start; }
+            .flow-icon { margin: 0; }
+            .flow-step::after { top: 68px; bottom: -1.5rem; left: 33px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--gold), rgba(251, 191, 36, 0.2)); }
+            body { cursor: auto; }
+        }
+        @media (max-width: 760px) {
+            .nav-container, .container { padding: 0 1rem; }
+            .logo { font-size: 1.25rem; }
+            .track-switch a { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+            section { padding: 4.5rem 0; }
+            .hero { padding: 8.5rem 0 3.5rem; }
+            .hero h1 { font-size: 2.5rem; letter-spacing: -1px; }
+            .hero-lead { font-size: 1.05rem; }
+            h2 { font-size: 2rem; }
+            .stat-number { font-size: 2rem; }
+            .stat-card { padding: 1.25rem 1rem; }
+            .case-grid, .channels-grid { grid-template-columns: 1fr; }
+            .case-card { padding: 1.5rem; }
+            .mini-stats { grid-template-columns: repeat(2, 1fr); }
+            .timeline { padding-left: 1.75rem; }
+            .timeline-item { padding: 1.5rem; }
+            .timeline-item::before { left: -2.15rem; }
+            .contact h2 { font-size: 2.25rem; }
+            .contact-link { width: 100%; justify-content: center; padding: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">CEA</a>
+            <ul class="nav-links">
+                <li><a href="#results">Results</a></li>
+                <li><a href="#campaigns">Campaigns</a></li>
+                <li><a href="#playbook">Playbook</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="track-switch" aria-label="Portfolio track">
+                <a href="index.html">Automation</a>
+                <a href="marketing.html" class="active" aria-current="page">Marketing</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-eyebrow">📈 Marketing Track</div>
+            <h1>Performance Marketing &amp; Media Buying</h1>
+            <p class="hero-lead">5+ years planning, launching and scaling paid campaigns for marketplaces, ecommerce brands and service businesses across <strong>Singapore, Hong Kong and the Philippines</strong>. Meta and TikTok ads, lead generation, webinar funnels and full-funnel brand growth.</p>
+
+            <div class="stat-row" id="results">
+                <div class="stat-card reveal">
+                    <span class="stat-number">128×</span>
+                    <span class="stat-label">Return on ad spend</span>
+                    <span class="stat-context">Coaching business: PHP 412,734 from PHP 3,214</span>
+                </div>
+                <div class="stat-card reveal">
+                    <span class="stat-number">7.4×</span>
+                    <span class="stat-label">ROI in Hong Kong</span>
+                    <span class="stat-context">Regional marketplace, Meta campaigns (5.4× in Singapore)</span>
+                </div>
+                <div class="stat-card reveal">
+                    <span class="stat-number">-85%</span>
+                    <span class="stat-label">Cost per lead</span>
+                    <span class="stat-context">Singapore lead gen: $62 down to ~$9</span>
+                </div>
+                <div class="stat-card reveal">
+                    <span class="stat-number">PHP 2M</span>
+                    <span class="stat-label">Monthly sales</span>
+                    <span class="stat-context">Ecommerce brand, sustained four straight months</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Before / after -->
+    <section id="shifts">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Before &amp; After</span>
+                <h2>What Changed Under My Management</h2>
+                <p class="section-subtitle">Measured shifts on the Singapore and Hong Kong lead gen programs I ran.</p>
+            </div>
+
+            <div class="shift-grid">
+                <div class="shift-card reveal">
+                    <h3>Cost per lead</h3>
+                    <p class="shift-sub">Singapore merchant lead gen</p>
+                    <div class="bar-row">
+                        <div class="bar-meta"><span>Before</span><b>$62</b></div>
+                        <div class="bar-track"><div class="bar-fill before" style="--w: 100%"></div></div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="bar-meta"><span>After</span><b>~$9</b></div>
+                        <div class="bar-track"><div class="bar-fill after" style="--w: 14.5%"></div></div>
+                    </div>
+                    <span class="shift-delta">85% cheaper per lead</span>
+                </div>
+
+                <div class="shift-card reveal">
+                    <h3>Conversion rate</h3>
+                    <p class="shift-sub">Singapore merchant lead gen</p>
+                    <div class="bar-row">
+                        <div class="bar-meta"><span>Before</span><b>~9%</b></div>
+                        <div class="bar-track"><div class="bar-fill before" style="--w: 36%"></div></div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="bar-meta"><span>After</span><b>~25%</b></div>
+                        <div class="bar-track"><div class="bar-fill after" style="--w: 100%"></div></div>
+                    </div>
+                    <span class="shift-delta">~2.8× more leads converting</span>
+                </div>
+
+                <div class="shift-card reveal">
+                    <h3>Program ROI, year over year</h3>
+                    <p class="shift-sub">Blended paid activity, SG &amp; HK</p>
+                    <div class="bar-row">
+                        <div class="bar-meta"><span>2023</span><b>1.63×</b></div>
+                        <div class="bar-track"><div class="bar-fill before" style="--w: 77.6%"></div></div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="bar-meta"><span>2024</span><b>2.10×</b></div>
+                        <div class="bar-track"><div class="bar-fill after" style="--w: 100%"></div></div>
+                    </div>
+                    <span class="shift-delta">+29% return on the same channels</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campaigns -->
+    <section id="campaigns" style="padding-top: 2rem;">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Campaign Highlights</span>
+                <h2>Wins Across Three Business Models</h2>
+                <p class="section-subtitle">Marketplace B2B lead gen, ecommerce, and high-ticket coaching. Client names withheld for confidentiality.</p>
+            </div>
+
+            <div class="case-grid">
+                <article class="case-card wide reveal">
+                    <div class="case-kicker">
+                        <span class="chip gold">B2B Lead Gen</span>
+                        <span class="chip">Meta Ads</span>
+                        <span class="chip">Lead Ads</span>
+                        <span class="chip">Webinar Funnels</span>
+                        <span class="chip">SG + HK</span>
+                    </div>
+                    <h3>Merchant Growth for a Regional Marketplace</h3>
+                    <p class="case-client">Singapore &amp; Hong Kong, 2023 to 2026</p>
+                    <div class="mini-stats">
+                        <div class="mini-stat"><b>7.4×</b><span>ROI in Hong Kong</span></div>
+                        <div class="mini-stat"><b>5.4×</b><span>ROI in Singapore</span></div>
+                        <div class="mini-stat"><b>9.6×</b><span>Best single month (Jul 2023)</span></div>
+                        <div class="mini-stat"><b>$23.4K</b><span>Revenue on $4.2K spend (Sep 2024)</span></div>
+                    </div>
+                    <ul>
+                        <li>Planned, launched and optimized <b>Facebook and Instagram campaigns across two markets</b>, from audience and offer to creative and lead form.</li>
+                        <li>Built the <b>webinar funnel</b> that produced the best month on record: ads drive registrations, the session educates, sales closes the warm attendees.</li>
+                        <li>Cut Singapore <b>cost per lead from $62 to about $9</b> while lifting conversion from roughly 9% to 25%.</li>
+                        <li>Grew blended program ROI <b>from 1.63× in 2023 to 2.10× in 2024</b>, and owned the merchant education site's SEO and content.</li>
+                    </ul>
+                </article>
+
+                <article class="case-card reveal">
+                    <div class="case-kicker">
+                        <span class="chip gold">Ecommerce</span>
+                        <span class="chip">Meta</span>
+                        <span class="chip">TikTok</span>
+                        <span class="chip">Email</span>
+                    </div>
+                    <h3>Full-Funnel Brand Growth</h3>
+                    <p class="case-client">Local ecommerce brand, Philippines, Jul to Dec 2025</p>
+                    <div class="case-headline"><span class="big">PHP 2M</span><span class="big-label">monthly sales, sustained for four consecutive months</span></div>
+                    <ul>
+                        <li>Led <b>all marketing</b>: Meta, TikTok, content, PR and email.</li>
+                        <li>Managed a <b>team of 4</b>.</li>
+                    </ul>
+                </article>
+
+                <article class="case-card reveal">
+                    <div class="case-kicker">
+                        <span class="chip gold">Ecommerce</span>
+                        <span class="chip">Facebook Ads</span>
+                    </div>
+                    <h3>10× Revenue in Six Weeks</h3>
+                    <p class="case-client">Bedsheet brand, Philippines</p>
+                    <div class="case-headline"><span class="big">5.5×</span><span class="big-label">average ROAS across the engagement</span></div>
+                    <ul>
+                        <li>Scaled monthly revenue <b>from PHP 100K to PHP 1M+</b> within 1.5 months.</li>
+                        <li>Held efficiency while spend scaled, instead of trading ROAS for volume.</li>
+                    </ul>
+                </article>
+
+                <article class="case-card wide reveal">
+                    <div class="case-kicker">
+                        <span class="chip gold">High-Ticket Coaching</span>
+                        <span class="chip">Facebook Ads</span>
+                    </div>
+                    <h3>A Small Budget, Pointed at the Right Buyers</h3>
+                    <p class="case-client">Coaching business, Philippines</p>
+                    <div class="case-headline"><span class="big">128×</span><span class="big-label">PHP 412,734 in revenue from PHP 3,214 in ad spend</span></div>
+                    <ul>
+                        <li>Proof that the lever is <b>targeting and offer fit</b>, not budget size.</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Playbook -->
+    <section id="playbook">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">How I Work</span>
+                <h2>The Campaign Playbook</h2>
+                <p class="section-subtitle">Every account above ran on the same loop. Spend follows proof, never the other way around.</p>
+            </div>
+
+            <div class="flow reveal">
+                <div class="flow-step">
+                    <div class="flow-icon">01</div>
+                    <div>
+                        <h4>Offer &amp; Audience</h4>
+                        <p>Who buys, why now, and what they need to hear first.</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-icon">02</div>
+                    <div>
+                        <h4>Creative Testing</h4>
+                        <p>Several angles at small budgets. Let the data pick the winner.</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-icon">03</div>
+                    <div>
+                        <h4>Capture</h4>
+                        <p>Lead forms, landing pages or webinar sign-ups, matched to intent.</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-icon">04</div>
+                    <div>
+                        <h4>Nurture &amp; Close</h4>
+                        <p>Fast follow-up and a clean handoff so sales talks to warm leads.</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-icon">05</div>
+                    <div>
+                        <h4>Measure &amp; Scale</h4>
+                        <p>Judge on revenue, not clicks. Scale what closes, cut what doesn't.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-note reveal">
+                <strong>The mindset behind it:</strong> a campaign is a hypothesis about a buyer. Each test either confirms who they are or rules someone out, and both are progress. The goal is never a cheaper click. It is a cheaper customer.
+            </div>
+        </div>
+    </section>
+
+    <!-- Channels -->
+    <section id="channels" style="padding-top: 2rem;">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Channels &amp; Craft</span>
+                <h2>Marketing Toolkit</h2>
+            </div>
+            <div class="channels-grid">
+                <div class="channel-card reveal">
+                    <h3>Paid Social</h3>
+                    <div class="tag-list">
+                        <span class="tag">Meta Ads Manager</span>
+                        <span class="tag">Facebook Lead Ads</span>
+                        <span class="tag">Instagram Ads</span>
+                        <span class="tag">TikTok Ads</span>
+                        <span class="tag">Audience Strategy</span>
+                    </div>
+                </div>
+                <div class="channel-card reveal">
+                    <h3>Funnels &amp; Conversion</h3>
+                    <div class="tag-list">
+                        <span class="tag">Webinar Funnels</span>
+                        <span class="tag">Landing Pages</span>
+                        <span class="tag">Lead Qualification</span>
+                        <span class="tag">Email Marketing</span>
+                        <span class="tag">Klaviyo</span>
+                    </div>
+                </div>
+                <div class="channel-card reveal">
+                    <h3>Creative &amp; Content</h3>
+                    <div class="tag-list">
+                        <span class="tag">Ad Creative Direction</span>
+                        <span class="tag">Video Editing</span>
+                        <span class="tag">Copywriting</span>
+                        <span class="tag">Content Strategy</span>
+                        <span class="tag">PR</span>
+                    </div>
+                </div>
+                <div class="channel-card reveal">
+                    <h3>Organic &amp; Search</h3>
+                    <div class="tag-list">
+                        <span class="tag">SEO</span>
+                        <span class="tag">AEO</span>
+                        <span class="tag">Merchant Education Content</span>
+                    </div>
+                </div>
+                <div class="channel-card reveal">
+                    <h3>Measurement</h3>
+                    <div class="tag-list">
+                        <span class="tag">ROI &amp; ROAS Tracking</span>
+                        <span class="tag">Google Analytics</span>
+                        <span class="tag">Looker</span>
+                        <span class="tag">A/B Testing</span>
+                    </div>
+                </div>
+                <div class="channel-card reveal">
+                    <h3>Leadership</h3>
+                    <div class="tag-list">
+                        <span class="tag">Team of 4</span>
+                        <span class="tag">Multi-Market Planning</span>
+                        <span class="tag">Stakeholder Reporting</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Marketing Career</span>
+                <h2>Marketing Experience</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-date">2023 to 2026</div>
+                    <h3>Digital Marketing Specialist, Merchant Growth</h3>
+                    <div class="timeline-company">Regional Marketplace, Singapore &amp; Hong Kong</div>
+                    <ul>
+                        <li>Ran Facebook and Instagram campaigns across SG and HK: 7.4× ROI in Hong Kong and 5.4× in Singapore</li>
+                        <li>Cut Singapore cost per lead by 85% and built the webinar funnel behind the best month on record (9.6×)</li>
+                        <li>Owned the merchant education website: SEO/AEO, content strategy and merchant playbooks</li>
+                    </ul>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-date">July to December 2025</div>
+                    <h3>Marketing Manager</h3>
+                    <div class="timeline-company">Local Ecommerce Brand, Philippines</div>
+                    <ul>
+                        <li>Led all marketing (Meta, TikTok, content, PR and email) with a team of 4</li>
+                        <li>Scaled the brand to ~PHP 2M in monthly sales, sustained for four consecutive months</li>
+                    </ul>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-date">2021 to Present</div>
+                    <h3>Facebook Ads Strategist / Media Buyer</h3>
+                    <div class="timeline-company">Multiple Clients, Philippines</div>
+                    <ul>
+                        <li>Ecommerce (bedsheet brand): 5.5× average ROAS, scaled from PHP 100K to PHP 1M+ monthly revenue in 1.5 months</li>
+                        <li>Coaching business: PHP 412,734 in revenue from PHP 3,214 in ad spend, a 128× return</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-tag">Get In Touch</span>
+                <h2>Need Campaigns That Pay for Themselves?</h2>
+                <p class="contact-sub">Open to media buying, performance marketing and growth roles. Based in the Philippines, working across SG, HK and US time zones.</p>
+                <div class="contact-links">
+                    <a href="mailto:emmanbizz@gmail.com" class="contact-link">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        emmanbizz@gmail.com
+                    </a>
+                    <a href="tel:+639286213263" class="contact-link">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        +63 928 621 3263
+                    </a>
+                </div>
+                <a href="index.html" class="cross-track">
+                    Looking for AI automation and workflow work instead? See the Automation portfolio
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+                <p class="footnote">Figures are from campaign reporting for each engagement. Client names are withheld for confidentiality.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Emmanuelle Agustin. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+            if (!isTouchDevice) {
+                const cursor = document.querySelector('.cursor');
+                const follower = document.querySelector('.cursor-follower');
+                let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0, followerX = 0, followerY = 0;
+                document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+                function animateCursor() {
+                    cursorX += (mouseX - cursorX) * 0.2; cursorY += (mouseY - cursorY) * 0.2;
+                    followerX += (mouseX - followerX) * 0.1; followerY += (mouseY - followerY) * 0.1;
+                    cursor.style.left = cursorX + 'px'; cursor.style.top = cursorY + 'px';
+                    follower.style.left = (followerX - 10) + 'px'; follower.style.top = (followerY - 10) + 'px';
+                    requestAnimationFrame(animateCursor);
+                }
+                animateCursor();
+                document.querySelectorAll('a, button, .stat-card, .case-card').forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+                });
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            const progress = document.getElementById('scrollProgress');
+            window.addEventListener('scroll', () => {
+                const max = document.body.scrollHeight - window.innerHeight;
+                progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+            });
+        });
+    </script>
+</body>
+</html>
