@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-024: AI Operations Desk, Packaged as Plugins | Christian Emmanuelle Agustin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0e27;
+            --secondary: #1e293b;
+            --accent: #06b6d4;
+            --accent-glow: #06b6d440;
+            --gold: #fbbf24;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --glass: rgba(30, 41, 59, 0.7);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--primary); color: var(--text); overflow-x: hidden; cursor: none; line-height: 1.7; }
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; line-height: 1.2; }
+
+        .cursor { width: 20px; height: 20px; border: 2px solid var(--accent); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: transform 0.15s ease-out; mix-blend-mode: difference; }
+        .cursor-follower { width: 40px; height: 40px; background: var(--accent-glow); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transition: transform 0.3s ease-out; }
+        .cursor.hover { transform: scale(1.5); background: rgba(6, 182, 212, 0.3); }
+        @media (pointer: coarse) { .cursor, .cursor-follower { display: none !important; } body { cursor: auto !important; } }
+
+        nav { position: fixed; top: 0; width: 100%; padding: 1.5rem 0; z-index: 1000; background: rgba(10, 14, 39, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 3rem; display: flex; justify-content: space-between; align-items: center; }
+        .back-link { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--text-muted); text-decoration: none; font-weight: 500; transition: all 0.3s; padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid var(--border); }
+        .back-link:hover { color: var(--text); border-color: var(--accent); background: rgba(6, 182, 212, 0.1); }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        .case-hero { padding: 12rem 0 6rem; background: linear-gradient(180deg, rgba(6, 182, 212, 0.1) 0%, var(--primary) 100%); border-bottom: 1px solid var(--border); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
+        .case-meta { display: flex; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; align-items: center; }
+        .case-tag { padding: 0.5rem 1rem; background: rgba(6, 182, 212, 0.1); border: 1px solid var(--accent); border-radius: 9999px; color: var(--accent); font-size: 0.875rem; font-weight: 600; }
+        .case-id { color: var(--gold); font-weight: 700; font-size: 0.875rem; letter-spacing: 0.1em; }
+        .case-hero h1 { font-size: 3.5rem; margin-bottom: 1.5rem; background: linear-gradient(135deg, #fff 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -1px; }
+        .case-headline { font-size: 1.25rem; color: var(--text-muted); font-weight: 400; line-height: 1.6; max-width: 900px; }
+
+        .case-content { padding: 6rem 0; }
+        .section { margin-bottom: 4rem; }
+        .section h2 { font-size: 2rem; margin-bottom: 1.5rem; color: var(--text); }
+        .section p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1rem; line-height: 1.8; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 3rem 0; }
+        .stat-card { background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; text-align: center; backdrop-filter: blur(10px); }
+        .stat-card .stat-number { display: block; font-size: 2.5rem; font-weight: 700; color: var(--accent); font-family: 'Space Grotesk', sans-serif; }
+        .stat-card .stat-label { font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem; display: block; }
+
+        .flow-container { background: var(--secondary); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; margin: 2rem 0; overflow-x: auto; }
+        .flow-diagram { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+        .flow-step { background: rgba(6, 182, 212, 0.1); border: 1px solid var(--accent); border-radius: 8px; padding: 0.75rem 1.25rem; font-size: 0.9rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+        .flow-arrow { color: var(--gold); font-size: 1.25rem; font-weight: 700; }
+
+        .phase-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .phase-table tr { border-bottom: 1px solid var(--border); }
+        .phase-table tr:last-child { border-bottom: none; }
+        .phase-table td { padding: 1.2rem 1rem; vertical-align: top; font-size: 0.95rem; line-height: 1.7; }
+        .phase-table td:first-child { color: var(--accent); font-weight: 700; white-space: nowrap; width: 180px; font-family: 'Space Grotesk', sans-serif; }
+        .phase-table td:last-child { color: var(--text-muted); }
+        .phase-table tr:hover td { background: rgba(6, 182, 212, 0.04); }
+
+        .tools-list { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0; }
+        .tool-item { padding: 0.4rem 1rem; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 9999px; color: var(--gold); font-size: 0.875rem; font-weight: 500; }
+
+        .outcome-box { background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(251, 191, 36, 0.05)); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 20px; padding: 3rem; margin: 3rem 0; }
+        .outcome-box h3 { font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; color: var(--text); }
+        .outcome-box ul { list-style: none; }
+        .outcome-box ul li { padding: 0.75rem 0; color: var(--text-muted); border-bottom: 1px solid var(--border); display: flex; gap: 1rem; align-items: flex-start; font-size: 0.95rem; line-height: 1.7; }
+        .outcome-box ul li:last-child { border-bottom: none; }
+        .outcome-box ul li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; }
+
+        blockquote { border-left: 3px solid var(--accent); padding: 1.25rem 1.5rem; margin: 2rem 0; background: rgba(6, 182, 212, 0.05); border-radius: 0 8px 8px 0; }
+        blockquote p { color: var(--text); font-style: italic; font-size: 1.1rem; margin: 0; }
+
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+        .detail-item { background: var(--secondary); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+        .detail-item .detail-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+        .detail-item .detail-value { color: var(--text); font-size: 0.95rem; line-height: 1.6; }
+
+        .case-cta { text-align: center; padding: 5rem 0 2rem; }
+        .case-cta h3 { font-size: 2rem; margin-bottom: 1rem; }
+        .case-cta p { color: var(--text-muted); margin-bottom: 2rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.75rem; padding: 1rem 2rem; background: linear-gradient(135deg, var(--accent), #0891b2); color: white; border-radius: 50px; font-weight: 600; text-decoration: none; transition: all 0.3s; margin: 0.5rem; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3); }
+        .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-secondary:hover { border-color: var(--accent); background: rgba(6, 182, 212, 0.1); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        footer { padding: 3rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); }
+
+        @media (max-width: 768px) {
+            .case-hero h1 { font-size: 2.25rem; }
+            .container { padding: 0 1.5rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .detail-grid { grid-template-columns: 1fr; }
+            .nav-container { padding: 0 1.5rem; }
+            .phase-table td:first-child { width: 120px; }
+        }
+            /* Added for P-023 to P-025 */
+        .eyebrow { display:block; font-size:0.8rem; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase; font-weight:700; margin-bottom:0.5rem; }
+        .era-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:2rem 0; position:relative; }
+        .era { background:var(--secondary); border:1px solid var(--border); border-radius:14px; padding:1.5rem; position:relative; }
+        .era .era-when { font-size:0.8rem; color:var(--gold); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; }
+        .era h3 { font-size:1.15rem; margin:0.4rem 0 0.6rem; color:var(--text); }
+        .era p { font-size:0.9rem; margin:0; line-height:1.6; }
+        .era-grid.three { grid-template-columns:repeat(3,1fr); }
+        .era.now { border-color:var(--accent); background:linear-gradient(160deg, rgba(6,182,212,0.12), var(--secondary)); }
+
+        .sysmap { display:grid; grid-template-columns:1fr 1.15fr 1fr 1fr; gap:0.9rem; background:var(--secondary); border:1px solid var(--border); border-radius:16px; padding:1.75rem; margin:2rem 0 1rem; }
+        .sys-col h4 { font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.75rem; font-family:'Inter',sans-serif; font-weight:700; }
+        .sys-node { background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:0.6rem 0.8rem; margin-bottom:0.5rem; font-size:0.85rem; color:var(--text); line-height:1.4; }
+        .sys-node small { display:block; color:var(--text-muted); font-size:0.75rem; }
+        .sys-col.runs .sys-node { border-color:rgba(6,182,212,0.45); background:rgba(6,182,212,0.07); }
+        .sys-col.app .sys-node { border-color:rgba(251,191,36,0.4); background:rgba(251,191,36,0.06); }
+        .sys-col.out .sys-node { border-style:dashed; }
+        .sys-foot { text-align:center; color:var(--text-muted); font-size:0.9rem; margin-bottom:3rem; }
+        .sys-foot strong { color:var(--gold); font-weight:600; }
+
+        .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin:2rem 0; }
+        .story { background:var(--secondary); border:1px solid var(--border); border-radius:16px; padding:1.6rem; display:flex; flex-direction:column; gap:0.85rem; }
+        .story h3 { font-size:1.1rem; color:var(--text); }
+        .story .lbl { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; color:var(--text-muted); display:block; margin-bottom:0.2rem; }
+        .story p { font-size:0.92rem; margin:0; line-height:1.65; }
+        .story .fix { border-top:1px solid var(--border); padding-top:0.85rem; }
+        .story .fix .lbl { color:var(--accent); }
+        .story .fix p { color:var(--text); }
+
+        .principles { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:2rem 0; }
+        .principle { background:var(--secondary); border:1px solid var(--border); border-radius:14px; padding:1.35rem; }
+        .principle .num { font-family:'Space Grotesk',sans-serif; color:var(--gold); font-weight:700; font-size:0.85rem; }
+        .principle h3 { font-size:1rem; margin:0.35rem 0 0.5rem; color:var(--text); }
+        .principle p { font-size:0.86rem; margin:0; line-height:1.6; }
+
+        .flow-note { text-align:center; color:var(--text-muted); font-size:0.9rem; margin-top:1.25rem; }
+        .flow-step.gold { background:rgba(251,191,36,0.1); border-color:var(--gold); color:var(--gold); }
+        .flow-step.stop { background:rgba(148,163,184,0.08); border-color:var(--text-muted); color:var(--text-muted); border-style:dashed; }
+        .flow-label { font-size:0.8rem; color:var(--text-muted); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin:0 0 1rem; text-align:center; }
+        .flow-container + .flow-container { margin-top:1rem; }
+
+        .related { display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1rem; }
+        .related a { color:var(--accent); text-decoration:none; border:1px solid rgba(6,182,212,0.35); border-radius:9999px; padding:0.4rem 1rem; font-size:0.9rem; }
+        .related a:hover { background:rgba(6,182,212,0.1); }
+
+        @media (max-width: 1000px) {
+            .era-grid, .principles { grid-template-columns:repeat(2,1fr); }
+            .sysmap { grid-template-columns:1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .era-grid, .era-grid.three, .principles, .story-grid, .sysmap { grid-template-columns:1fr; }
+            .flow-step { white-space:normal; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="back-link">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back to Portfolio
+            </a>
+            <span class="logo">CEA</span>
+        </div>
+    </nav>
+
+    <section class="case-hero">
+        <div class="container">
+            <div class="case-meta">
+                <span class="case-id">P-024</span>
+                <span class="case-tag">AI Agents</span><span class="case-tag">Product</span>
+            </div>
+            <h1>AI Operations Desk, Packaged as Plugins</h1>
+            <p class="case-headline">The AI desk from P-023, split into Claude skills anyone covering the work can run by asking, then into two installable plugins. Setup reads a person&#39;s own calendar and sent mail, so it learns their rules in minutes instead of weeks of onboarding.</p>
+        </div>
+    </section>
+
+    <section class="case-content">
+        <div class="container">
+
+            <div class="stats-grid reveal">
+                <div class="stat-card"><span class="stat-number">2</span><span class="stat-label">Plugins published to the firm</span></div><div class="stat-card"><span class="stat-number">17</span><span class="stat-label">Skills in the full desk pack</span></div><div class="stat-card"><span class="stat-number">8</span><span class="stat-label">Standalone skills, Gmail or Outlook</span></div><div class="stat-card"><span class="stat-number">2</span><span class="stat-label">Dependencies: mail and calendar</span></div>
+            </div>
+
+<figure style="margin:0 0 4rem;"><img src="../assets/images/project-024-em-plugins.webp" alt="A Claude chat where a user types Set me up and gets back a profile with calendar rules and a writing style learned from their own mail" style="width:100%;border-radius:20px;border:1px solid var(--border);display:block;"><figcaption style="color:var(--text-muted);font-size:.9rem;margin-top:.75rem;">Sample data. Names and rules are illustrative.</figcaption></figure>
+
+            <div class="section reveal">
+                <h2>The Problem</h2>
+                <p>The scheduled runs in <a href="case-study-p023.html" style="color:var(--accent)">P-023</a> work for one person on one account. If that person is out, the work piles up. And the firm wants to give the same time savings to other people, who do not share that Slack channel, that control app, or those rules.</p>
+                <p>The goal: keep the judgment, lose the wiring. Anyone covering the work, or anyone with a mailbox and a calendar, should be able to get the same help by asking.</p>
+            </div>
+
+            <div class="section reveal">
+                <h2>Three Layers, One Method</h2>
+                <div class="era-grid three">
+                    <div class="era"><span class="era-when">For whoever covers the seat</span><h3>Substitute pack</h3><p>One basics skill holds the config and the owner&#39;s rules (meeting lengths, video rooms, contact exceptions). Nineteen piece skills each do one job: find times, draft in the owner&#39;s voice, triage, reschedule. A shared notes page holds desk decisions.</p></div>
+                    <div class="era now"><span class="era-when">Plugin · v1.1</span><h3>Desk pack for anyone</h3><p>Seventeen skills behind one basics skill. &quot;Set me up&quot; reads the user&#39;s calendar and sent mail, writes their profile, calendar preferences and writing style guide, and hands back one profile file. Then: &quot;run my daily&quot;.</p></div>
+                    <div class="era"><span class="era-when">Plugin · v0.1</span><h3>Plug-and-play toolkit</h3><p>Eight skills for anyone working alone or with an assistant, on Gmail or Outlook. The only dependencies are mail and calendar connectors: no Slack channel, no repository, no other skill.</p></div>
+                </div>
+                <p>Two layers are shared by everything: one yes/no question format for anything that needs a person, and a final writing pass on every message a person will read (one question per message, no em dashes, and the test of whether anyone else could have written it).</p>
+            </div>
+
+            <div class="section reveal">
+                <h2>How Setup Works</h2>
+                <div class="flow-container">
+                    <div class="flow-diagram">
+                        <span class="flow-step gold">&quot;Set me up&quot;</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">Reads calendar + sent mail</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">Writes profile, calendar rules, writing style</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">One profile file</span><span class="flow-arrow">→</span>
+                        <span class="flow-step gold">&quot;Run my daily&quot;</span>
+                    </div>
+                    <p class="flow-note">The rules are learned from how the person already works, not typed into a form.</p>
+                </div>
+            </div>
+
+            <div class="section reveal">
+                <h2>Making It Real-Time: Desk Alert</h2>
+                <p>Claude cannot listen to an inbox by itself, so on its own a scheduled task only notices new mail on its next run. Desk Alert sits in the middle. It listens for new mail and calendar events and starts the user&#39;s own Claude scheduled tasks through their API triggers, within seconds.</p>
+                <p>It is the same trigger pattern the control app in <a href="case-study-p022.html" style="color:var(--accent)">P-022</a> already uses when someone answers a card. Setup links let a client or their assistant connect their calendar and Slack without the builder touching their accounts.</p>
+                <div class="flow-container">
+                    <div class="flow-diagram">
+                        <span class="flow-step">New mail or calendar event</span><span class="flow-arrow">→</span>
+                        <span class="flow-step gold">Desk Alert</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">API trigger</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">The user&#39;s own Claude task starts in seconds</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section reveal">
+                <h2>Design Decisions</h2>
+                <div class="detail-grid"><div class="detail-item"><div class="detail-label">Config, not code</div><div class="detail-value">Moving to a new person means a new profile. The skills themselves never change.</div></div><div class="detail-item"><div class="detail-label">Standalone by default</div><div class="detail-value">Toolkit skills never require another skill, a channel or a repository, so one can be installed on its own.</div></div><div class="detail-item"><div class="detail-label">Learned, not typed</div><div class="detail-value">Calendar habits and writing voice come from the person&#39;s real calendar and sent mail.</div></div><div class="detail-item"><div class="detail-label">Same safety as the original</div><div class="detail-value">Drafts and holds only. A person sends.</div></div><div class="detail-item"><div class="detail-label">Tested with a second person</div><div class="detail-value">The substitute pack runs on the assistant&#39;s account first, then goes to other EMs. A handoff only counts once someone else has run it.</div></div><div class="detail-item"><div class="detail-label">Owner-controlled source</div><div class="detail-value">Skills live in a private repository with maintainers, and ship as versioned plugins.</div></div></div>
+            </div>
+
+            <div class="section reveal">
+                <h2>Tools &amp; Technologies</h2>
+                <div class="tools-list">
+                    <span class="tool-item">Claude skills</span><span class="tool-item">Claude plugins</span><span class="tool-item">Claude scheduled tasks</span><span class="tool-item">Gmail</span><span class="tool-item">Outlook</span><span class="tool-item">Google Calendar</span><span class="tool-item">Supabase</span><span class="tool-item">Vercel</span><span class="tool-item">GitHub</span>
+                </div>
+            </div>
+
+            <div class="outcome-box reveal">
+                <h3>
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Outcome &amp; Impact
+                </h3>
+                <ul>
+                    <li><strong>The work keeps moving on a day off:</strong> whoever covers gets the same judgment by asking, with no handover doc.</li>
+                    <li><strong>From one person to the whole team:</strong> two plugins published to the firm on 1 December 2026.</li>
+                    <li><strong>Minutes to onboard, not weeks:</strong> one request reads how a person works and writes their profile.</li>
+                    <li><strong>No lock-in to one stack:</strong> the toolkit runs on Gmail or Outlook with nothing else required.</li>
+                    <li><strong>Status:</strong> plugins live inside the firm. Desk Alert is in build and being checked for clients outside it.</li>
+                </ul>
+                <div class="related"><a href="case-study-p023.html">P-023 · The original AI desk</a><a href="case-study-p022.html">P-022 · The control app</a></div>
+            </div>
+
+            <div class="case-cta reveal">
+                <h3>Ready to Automate Your Operations?</h3>
+                <p>Let's build intelligent systems that eliminate manual work and scale without headcount.</p>
+                <div>
+                    <a href="../index.html#contact" class="btn">
+                        Start a Project
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                    <a href="../index.html#projects" class="btn btn-secondary">View More Projects</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Emmanuelle Agustin. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+            if (!isTouchDevice) {
+                const cursor = document.querySelector('.cursor');
+                const follower = document.querySelector('.cursor-follower');
+                let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0, followerX = 0, followerY = 0;
+                document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+                function animateCursor() {
+                    cursorX += (mouseX - cursorX) * 0.2; cursorY += (mouseY - cursorY) * 0.2;
+                    followerX += (mouseX - followerX) * 0.1; followerY += (mouseY - followerY) * 0.1;
+                    cursor.style.left = cursorX + 'px'; cursor.style.top = cursorY + 'px';
+                    follower.style.left = (followerX - 10) + 'px'; follower.style.top = (followerY - 10) + 'px';
+                    requestAnimationFrame(animateCursor);
+                }
+                animateCursor();
+                document.querySelectorAll('a, button, .stat-card').forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+                });
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-025: Business Phone Line and Text Inbox | Christian Emmanuelle Agustin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0e27;
+            --secondary: #1e293b;
+            --accent: #06b6d4;
+            --accent-glow: #06b6d440;
+            --gold: #fbbf24;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --glass: rgba(30, 41, 59, 0.7);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--primary); color: var(--text); overflow-x: hidden; cursor: none; line-height: 1.7; }
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; line-height: 1.2; }
+
+        .cursor { width: 20px; height: 20px; border: 2px solid var(--accent); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: transform 0.15s ease-out; mix-blend-mode: difference; }
+        .cursor-follower { width: 40px; height: 40px; background: var(--accent-glow); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transition: transform 0.3s ease-out; }
+        .cursor.hover { transform: scale(1.5); background: rgba(6, 182, 212, 0.3); }
+        @media (pointer: coarse) { .cursor, .cursor-follower { display: none !important; } body { cursor: auto !important; } }
+
+        nav { position: fixed; top: 0; width: 100%; padding: 1.5rem 0; z-index: 1000; background: rgba(10, 14, 39, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 3rem; display: flex; justify-content: space-between; align-items: center; }
+        .back-link { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--text-muted); text-decoration: none; font-weight: 500; transition: all 0.3s; padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid var(--border); }
+        .back-link:hover { color: var(--text); border-color: var(--accent); background: rgba(6, 182, 212, 0.1); }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        .case-hero { padding: 12rem 0 6rem; background: linear-gradient(180deg, rgba(6, 182, 212, 0.1) 0%, var(--primary) 100%); border-bottom: 1px solid var(--border); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
+        .case-meta { display: flex; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; align-items: center; }
+        .case-tag { padding: 0.5rem 1rem; background: rgba(6, 182, 212, 0.1); border: 1px solid var(--accent); border-radius: 9999px; color: var(--accent); font-size: 0.875rem; font-weight: 600; }
+        .case-id { color: var(--gold); font-weight: 700; font-size: 0.875rem; letter-spacing: 0.1em; }
+        .case-hero h1 { font-size: 3.5rem; margin-bottom: 1.5rem; background: linear-gradient(135deg, #fff 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -1px; }
+        .case-headline { font-size: 1.25rem; color: var(--text-muted); font-weight: 400; line-height: 1.6; max-width: 900px; }
+
+        .case-content { padding: 6rem 0; }
+        .section { margin-bottom: 4rem; }
+        .section h2 { font-size: 2rem; margin-bottom: 1.5rem; color: var(--text); }
+        .section p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1rem; line-height: 1.8; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 3rem 0; }
+        .stat-card { background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; text-align: center; backdrop-filter: blur(10px); }
+        .stat-card .stat-number { display: block; font-size: 2.5rem; font-weight: 700; color: var(--accent); font-family: 'Space Grotesk', sans-serif; }
+        .stat-card .stat-label { font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem; display: block; }
+
+        .flow-container { background: var(--secondary); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; margin: 2rem 0; overflow-x: auto; }
+        .flow-diagram { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+        .flow-step { background: rgba(6, 182, 212, 0.1); border: 1px solid var(--accent); border-radius: 8px; padding: 0.75rem 1.25rem; font-size: 0.9rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+        .flow-arrow { color: var(--gold); font-size: 1.25rem; font-weight: 700; }
+
+        .phase-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .phase-table tr { border-bottom: 1px solid var(--border); }
+        .phase-table tr:last-child { border-bottom: none; }
+        .phase-table td { padding: 1.2rem 1rem; vertical-align: top; font-size: 0.95rem; line-height: 1.7; }
+        .phase-table td:first-child { color: var(--accent); font-weight: 700; white-space: nowrap; width: 180px; font-family: 'Space Grotesk', sans-serif; }
+        .phase-table td:last-child { color: var(--text-muted); }
+        .phase-table tr:hover td { background: rgba(6, 182, 212, 0.04); }
+
+        .tools-list { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0; }
+        .tool-item { padding: 0.4rem 1rem; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 9999px; color: var(--gold); font-size: 0.875rem; font-weight: 500; }
+
+        .outcome-box { background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(251, 191, 36, 0.05)); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 20px; padding: 3rem; margin: 3rem 0; }
+        .outcome-box h3 { font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; color: var(--text); }
+        .outcome-box ul { list-style: none; }
+        .outcome-box ul li { padding: 0.75rem 0; color: var(--text-muted); border-bottom: 1px solid var(--border); display: flex; gap: 1rem; align-items: flex-start; font-size: 0.95rem; line-height: 1.7; }
+        .outcome-box ul li:last-child { border-bottom: none; }
+        .outcome-box ul li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; }
+
+        blockquote { border-left: 3px solid var(--accent); padding: 1.25rem 1.5rem; margin: 2rem 0; background: rgba(6, 182, 212, 0.05); border-radius: 0 8px 8px 0; }
+        blockquote p { color: var(--text); font-style: italic; font-size: 1.1rem; margin: 0; }
+
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+        .detail-item { background: var(--secondary); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+        .detail-item .detail-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+        .detail-item .detail-value { color: var(--text); font-size: 0.95rem; line-height: 1.6; }
+
+        .case-cta { text-align: center; padding: 5rem 0 2rem; }
+        .case-cta h3 { font-size: 2rem; margin-bottom: 1rem; }
+        .case-cta p { color: var(--text-muted); margin-bottom: 2rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.75rem; padding: 1rem 2rem; background: linear-gradient(135deg, var(--accent), #0891b2); color: white; border-radius: 50px; font-weight: 600; text-decoration: none; transition: all 0.3s; margin: 0.5rem; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3); }
+        .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-secondary:hover { border-color: var(--accent); background: rgba(6, 182, 212, 0.1); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        footer { padding: 3rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); }
+
+        @media (max-width: 768px) {
+            .case-hero h1 { font-size: 2.25rem; }
+            .container { padding: 0 1.5rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .detail-grid { grid-template-columns: 1fr; }
+            .nav-container { padding: 0 1.5rem; }
+            .phase-table td:first-child { width: 120px; }
+        }
+            /* Added for P-023 to P-025 */
+        .eyebrow { display:block; font-size:0.8rem; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase; font-weight:700; margin-bottom:0.5rem; }
+        .era-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:2rem 0; position:relative; }
+        .era { background:var(--secondary); border:1px solid var(--border); border-radius:14px; padding:1.5rem; position:relative; }
+        .era .era-when { font-size:0.8rem; color:var(--gold); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; }
+        .era h3 { font-size:1.15rem; margin:0.4rem 0 0.6rem; color:var(--text); }
+        .era p { font-size:0.9rem; margin:0; line-height:1.6; }
+        .era-grid.three { grid-template-columns:repeat(3,1fr); }
+        .era.now { border-color:var(--accent); background:linear-gradient(160deg, rgba(6,182,212,0.12), var(--secondary)); }
+
+        .sysmap { display:grid; grid-template-columns:1fr 1.15fr 1fr 1fr; gap:0.9rem; background:var(--secondary); border:1px solid var(--border); border-radius:16px; padding:1.75rem; margin:2rem 0 1rem; }
+        .sys-col h4 { font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.75rem; font-family:'Inter',sans-serif; font-weight:700; }
+        .sys-node { background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:0.6rem 0.8rem; margin-bottom:0.5rem; font-size:0.85rem; color:var(--text); line-height:1.4; }
+        .sys-node small { display:block; color:var(--text-muted); font-size:0.75rem; }
+        .sys-col.runs .sys-node { border-color:rgba(6,182,212,0.45); background:rgba(6,182,212,0.07); }
+        .sys-col.app .sys-node { border-color:rgba(251,191,36,0.4); background:rgba(251,191,36,0.06); }
+        .sys-col.out .sys-node { border-style:dashed; }
+        .sys-foot { text-align:center; color:var(--text-muted); font-size:0.9rem; margin-bottom:3rem; }
+        .sys-foot strong { color:var(--gold); font-weight:600; }
+
+        .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin:2rem 0; }
+        .story { background:var(--secondary); border:1px solid var(--border); border-radius:16px; padding:1.6rem; display:flex; flex-direction:column; gap:0.85rem; }
+        .story h3 { font-size:1.1rem; color:var(--text); }
+        .story .lbl { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; color:var(--text-muted); display:block; margin-bottom:0.2rem; }
+        .story p { font-size:0.92rem; margin:0; line-height:1.65; }
+        .story .fix { border-top:1px solid var(--border); padding-top:0.85rem; }
+        .story .fix .lbl { color:var(--accent); }
+        .story .fix p { color:var(--text); }
+
+        .principles { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:2rem 0; }
+        .principle { background:var(--secondary); border:1px solid var(--border); border-radius:14px; padding:1.35rem; }
+        .principle .num { font-family:'Space Grotesk',sans-serif; color:var(--gold); font-weight:700; font-size:0.85rem; }
+        .principle h3 { font-size:1rem; margin:0.35rem 0 0.5rem; color:var(--text); }
+        .principle p { font-size:0.86rem; margin:0; line-height:1.6; }
+
+        .flow-note { text-align:center; color:var(--text-muted); font-size:0.9rem; margin-top:1.25rem; }
+        .flow-step.gold { background:rgba(251,191,36,0.1); border-color:var(--gold); color:var(--gold); }
+        .flow-step.stop { background:rgba(148,163,184,0.08); border-color:var(--text-muted); color:var(--text-muted); border-style:dashed; }
+        .flow-label { font-size:0.8rem; color:var(--text-muted); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin:0 0 1rem; text-align:center; }
+        .flow-container + .flow-container { margin-top:1rem; }
+
+        .related { display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1rem; }
+        .related a { color:var(--accent); text-decoration:none; border:1px solid rgba(6,182,212,0.35); border-radius:9999px; padding:0.4rem 1rem; font-size:0.9rem; }
+        .related a:hover { background:rgba(6,182,212,0.1); }
+
+        @media (max-width: 1000px) {
+            .era-grid, .principles { grid-template-columns:repeat(2,1fr); }
+            .sysmap { grid-template-columns:1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .era-grid, .era-grid.three, .principles, .story-grid, .sysmap { grid-template-columns:1fr; }
+            .flow-step { white-space:normal; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="back-link">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back to Portfolio
+            </a>
+            <span class="logo">CEA</span>
+        </div>
+    </nav>
+
+    <section class="case-hero">
+        <div class="container">
+            <div class="case-meta">
+                <span class="case-id">P-025</span>
+                <span class="case-tag">Operations</span><span class="case-tag">Infrastructure</span>
+            </div>
+            <h1>Business Phone Line and Text Inbox</h1>
+            <p class="case-headline">A browser phone that lets a team in Manila call and answer from a San Francisco number, and a read-only connector that lets the AI sort business texts behind an on/off switch the owner controls. Both run on one small cloud server the firm already paid for.</p>
+        </div>
+    </section>
+
+    <section class="case-content">
+        <div class="container">
+
+            <div class="stats-grid reveal">
+                <div class="stat-card"><span class="stat-number">1</span><span class="stat-label">Small cloud server runs both</span></div><div class="stat-card"><span class="stat-number">0</span><span class="stat-label">Phone apps bought</span></div><div class="stat-card"><span class="stat-number">Read-only</span><span class="stat-label">AI access to business texts</span></div><div class="stat-card"><span class="stat-number">1</span><span class="stat-label">Switch, held by the owner</span></div>
+            </div>
+
+<figure style="margin:0 0 4rem;"><img src="../assets/images/project-025-phone-and-texts.webp" alt="A browser phone calling from a San Francisco number next to a texts panel with an on/off switch and a never-scan list controlled by the owner" style="width:100%;border-radius:20px;border:1px solid var(--border);display:block;"><figcaption style="color:var(--text-muted);font-size:.9rem;margin-top:.75rem;">Sample data. Numbers and names are illustrative.</figcaption></figure>
+
+            <div class="section reveal">
+                <h2>The Problem</h2>
+                <p>The assistant identity that handles the firm&#39;s scheduling had a US number for texts, but no way to call from it. The team works from the Philippines, and the people they call are in the US.</p>
+                <p>At the same time, many real client conversations happen over iMessage on the owner&#39;s iPhone. The AI that triages the inbox and calendar (<a href="case-study-p023.html" style="color:var(--accent)">P-023</a>) could not see any of them, and reading someone&#39;s texts has to be done carefully or not at all.</p>
+            </div>
+
+            <div class="section reveal">
+                <h2>Part 1: A US Phone Line From Anywhere</h2>
+                <p>Instead of buying a phone app, the line was built on the number the firm already had in Twilio, where voice was already enabled.</p>
+                <div class="flow-container">
+                    <p class="flow-label">Calls</p>
+                    <div class="flow-diagram">
+                        <span class="flow-step gold">San Francisco number</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">Browser phone on the server</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">Place and answer calls from any laptop</span>
+                    </div>
+                </div>
+                <div class="flow-container">
+                    <p class="flow-label">Voicemail and texts</p>
+                    <div class="flow-diagram">
+                        <span class="flow-step">Voicemail recorded + transcribed</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">Slack channel</span>
+                        <span class="flow-arrow" style="color:var(--border)">|</span>
+                        <span class="flow-step">Text messages</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">Team&#39;s shared inbox</span>
+                    </div>
+                </div>
+                <p>The person being called sees a San Francisco number. While the page is open, calls to that number ring in the browser.</p>
+            </div>
+
+            <div class="section reveal">
+                <h2>Part 2: Business Texts, Read-Only</h2>
+                <div class="flow-container">
+                    <div class="flow-diagram">
+                        <span class="flow-step">Owner&#39;s Mac</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">Secure tunnel</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">Address auto-follow</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">Texts connector, passphrase sign-in</span><span class="flow-arrow">→</span>
+                        <span class="flow-step gold">Claude, read-only</span>
+                    </div>
+                    <p class="flow-note">If the connector cannot read the owner&#39;s control page, everything pauses.</p>
+                </div>
+                <p>A messages server on the owner&#39;s Mac exposes iMessages through a secure tunnel. A connector on the cloud server lets Claude read them, so the hourly runs can sort business texts and add them to each person&#39;s timeline alongside their email.</p>
+            </div>
+
+            <div class="section reveal">
+                <h2>Built Around Consent</h2>
+                <div class="detail-grid"><div class="detail-item"><div class="detail-label">The owner holds the switch</div><div class="detail-value">A private page the owner controls has an on/off switch and a Never scan list of people the AI must skip.</div></div><div class="detail-item"><div class="detail-label">Fails closed</div><div class="detail-value">If the connector cannot read that page, it reads nothing. No switch means no access.</div></div><div class="detail-item"><div class="detail-label">One key holder</div><div class="detail-value">Only one person can unlock the connector, with a passphrase sign-in.</div></div><div class="detail-item"><div class="detail-label">Read-only</div><div class="detail-value">The AI can read and sort. It cannot send a text.</div></div></div>
+            </div>
+
+            <div class="section reveal">
+                <h2>What We Saw vs What Was Happening</h2>
+                <div class="story-grid">
+                    <div class="story"><h3>Texts going dark</h3><div><span class="lbl">What we saw</span><p>Every so often the AI stopped seeing new texts, with no error anywhere.</p></div><div><span class="lbl">What was happening</span><p>The tunnel&#39;s public address rotates, and the connector was still calling the old one.</p></div><div class="fix"><span class="lbl">The fix</span><p>The server publishes its current address to a small cloud database, and the connector follows it automatically. Runs carry on without texts if the Mac is offline.</p></div></div>
+                    <div class="story"><h3>A test version that was too easy to open</h3><div><span class="lbl">What we saw</span><p>The first working version was protected by a token in its URL.</p></div><div><span class="lbl">What was happening</span><p>Anyone holding the link could have read the owner&#39;s messages. Fine for a test, unsafe for the firm.</p></div><div class="fix"><span class="lbl">The fix</span><p>A passphrase sign-in only one person can complete, plus the owner&#39;s switch and Never scan list on top.</p></div></div>
+                </div>
+                <p>Known limit: the messages server cannot start a conversation with a number that has no previous chat, so texts the owner approves to new numbers are sent another way.</p>
+            </div>
+
+            <div class="section reveal">
+                <h2>Tools &amp; Technologies</h2>
+                <div class="tools-list">
+                    <span class="tool-item">Twilio Voice</span><span class="tool-item">Twilio SMS</span><span class="tool-item">WebRTC</span><span class="tool-item">BlueBubbles</span><span class="tool-item">Cloudflare Tunnel</span><span class="tool-item">Firebase</span><span class="tool-item">DigitalOcean</span><span class="tool-item">Node.js</span><span class="tool-item">Claude connectors (MCP)</span><span class="tool-item">Slack</span><span class="tool-item">Missive</span>
+                </div>
+            </div>
+
+            <div class="outcome-box reveal">
+                <h3>
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Outcome &amp; Impact
+                </h3>
+                <ul>
+                    <li><strong>A local US line from Manila:</strong> calls placed and answered in a browser, with voicemail transcribed into Slack.</li>
+                    <li><strong>No new subscriptions:</strong> built on a number and a server the firm already paid for.</li>
+                    <li><strong>The AI sees the whole picture:</strong> business texts sorted into each person&#39;s timeline next to their email.</li>
+                    <li><strong>Privacy the owner controls:</strong> one switch, a skip list, read-only access, and it pauses itself when in doubt.</li>
+                    <li><strong>Status:</strong> both live. A more permanent tunnel is planned for the next time someone has hands on the Mac.</li>
+                </ul>
+                <div class="related"><a href="case-study-p023.html">P-023 · The AI desk these feed</a><a href="case-study-p021.html">P-021 · Another self-built server</a></div>
+            </div>
+
+            <div class="case-cta reveal">
+                <h3>Ready to Automate Your Operations?</h3>
+                <p>Let's build intelligent systems that eliminate manual work and scale without headcount.</p>
+                <div>
+                    <a href="../index.html#contact" class="btn">
+                        Start a Project
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                    <a href="../index.html#projects" class="btn btn-secondary">View More Projects</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Emmanuelle Agustin. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+            if (!isTouchDevice) {
+                const cursor = document.querySelector('.cursor');
+                const follower = document.querySelector('.cursor-follower');
+                let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0, followerX = 0, followerY = 0;
+                document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+                function animateCursor() {
+                    cursorX += (mouseX - cursorX) * 0.2; cursorY += (mouseY - cursorY) * 0.2;
+                    followerX += (mouseX - followerX) * 0.1; followerY += (mouseY - followerY) * 0.1;
+                    cursor.style.left = cursorX + 'px'; cursor.style.top = cursorY + 'px';
+                    follower.style.left = (followerX - 10) + 'px'; follower.style.top = (followerY - 10) + 'px';
+                    requestAnimationFrame(animateCursor);
+                }
+                animateCursor();
+                document.querySelectorAll('a, button, .stat-card').forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+                });
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>

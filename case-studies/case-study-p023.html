@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-023: AI Operations Desk | Christian Emmanuelle Agustin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0e27;
+            --secondary: #1e293b;
+            --accent: #06b6d4;
+            --accent-glow: #06b6d440;
+            --gold: #fbbf24;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --glass: rgba(30, 41, 59, 0.7);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--primary); color: var(--text); overflow-x: hidden; cursor: none; line-height: 1.7; }
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; line-height: 1.2; }
+
+        .cursor { width: 20px; height: 20px; border: 2px solid var(--accent); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transition: transform 0.15s ease-out; mix-blend-mode: difference; }
+        .cursor-follower { width: 40px; height: 40px; background: var(--accent-glow); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transition: transform 0.3s ease-out; }
+        .cursor.hover { transform: scale(1.5); background: rgba(6, 182, 212, 0.3); }
+        @media (pointer: coarse) { .cursor, .cursor-follower { display: none !important; } body { cursor: auto !important; } }
+
+        nav { position: fixed; top: 0; width: 100%; padding: 1.5rem 0; z-index: 1000; background: rgba(10, 14, 39, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 3rem; display: flex; justify-content: space-between; align-items: center; }
+        .back-link { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--text-muted); text-decoration: none; font-weight: 500; transition: all 0.3s; padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid var(--border); }
+        .back-link:hover { color: var(--text); border-color: var(--accent); background: rgba(6, 182, 212, 0.1); }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        .case-hero { padding: 12rem 0 6rem; background: linear-gradient(180deg, rgba(6, 182, 212, 0.1) 0%, var(--primary) 100%); border-bottom: 1px solid var(--border); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
+        .case-meta { display: flex; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; align-items: center; }
+        .case-tag { padding: 0.5rem 1rem; background: rgba(6, 182, 212, 0.1); border: 1px solid var(--accent); border-radius: 9999px; color: var(--accent); font-size: 0.875rem; font-weight: 600; }
+        .case-id { color: var(--gold); font-weight: 700; font-size: 0.875rem; letter-spacing: 0.1em; }
+        .case-hero h1 { font-size: 3.5rem; margin-bottom: 1.5rem; background: linear-gradient(135deg, #fff 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -1px; }
+        .case-headline { font-size: 1.25rem; color: var(--text-muted); font-weight: 400; line-height: 1.6; max-width: 900px; }
+
+        .case-content { padding: 6rem 0; }
+        .section { margin-bottom: 4rem; }
+        .section h2 { font-size: 2rem; margin-bottom: 1.5rem; color: var(--text); }
+        .section p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1rem; line-height: 1.8; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 3rem 0; }
+        .stat-card { background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; text-align: center; backdrop-filter: blur(10px); }
+        .stat-card .stat-number { display: block; font-size: 2.5rem; font-weight: 700; color: var(--accent); font-family: 'Space Grotesk', sans-serif; }
+        .stat-card .stat-label { font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem; display: block; }
+
+        .flow-container { background: var(--secondary); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; margin: 2rem 0; overflow-x: auto; }
+        .flow-diagram { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+        .flow-step { background: rgba(6, 182, 212, 0.1); border: 1px solid var(--accent); border-radius: 8px; padding: 0.75rem 1.25rem; font-size: 0.9rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+        .flow-arrow { color: var(--gold); font-size: 1.25rem; font-weight: 700; }
+
+        .phase-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .phase-table tr { border-bottom: 1px solid var(--border); }
+        .phase-table tr:last-child { border-bottom: none; }
+        .phase-table td { padding: 1.2rem 1rem; vertical-align: top; font-size: 0.95rem; line-height: 1.7; }
+        .phase-table td:first-child { color: var(--accent); font-weight: 700; white-space: nowrap; width: 180px; font-family: 'Space Grotesk', sans-serif; }
+        .phase-table td:last-child { color: var(--text-muted); }
+        .phase-table tr:hover td { background: rgba(6, 182, 212, 0.04); }
+
+        .tools-list { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0; }
+        .tool-item { padding: 0.4rem 1rem; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 9999px; color: var(--gold); font-size: 0.875rem; font-weight: 500; }
+
+        .outcome-box { background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(251, 191, 36, 0.05)); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 20px; padding: 3rem; margin: 3rem 0; }
+        .outcome-box h3 { font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; color: var(--text); }
+        .outcome-box ul { list-style: none; }
+        .outcome-box ul li { padding: 0.75rem 0; color: var(--text-muted); border-bottom: 1px solid var(--border); display: flex; gap: 1rem; align-items: flex-start; font-size: 0.95rem; line-height: 1.7; }
+        .outcome-box ul li:last-child { border-bottom: none; }
+        .outcome-box ul li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; }
+
+        blockquote { border-left: 3px solid var(--accent); padding: 1.25rem 1.5rem; margin: 2rem 0; background: rgba(6, 182, 212, 0.05); border-radius: 0 8px 8px 0; }
+        blockquote p { color: var(--text); font-style: italic; font-size: 1.1rem; margin: 0; }
+
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+        .detail-item { background: var(--secondary); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+        .detail-item .detail-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+        .detail-item .detail-value { color: var(--text); font-size: 0.95rem; line-height: 1.6; }
+
+        .case-cta { text-align: center; padding: 5rem 0 2rem; }
+        .case-cta h3 { font-size: 2rem; margin-bottom: 1rem; }
+        .case-cta p { color: var(--text-muted); margin-bottom: 2rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.75rem; padding: 1rem 2rem; background: linear-gradient(135deg, var(--accent), #0891b2); color: white; border-radius: 50px; font-weight: 600; text-decoration: none; transition: all 0.3s; margin: 0.5rem; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3); }
+        .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-secondary:hover { border-color: var(--accent); background: rgba(6, 182, 212, 0.1); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        footer { padding: 3rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); }
+
+        @media (max-width: 768px) {
+            .case-hero h1 { font-size: 2.25rem; }
+            .container { padding: 0 1.5rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .detail-grid { grid-template-columns: 1fr; }
+            .nav-container { padding: 0 1.5rem; }
+            .phase-table td:first-child { width: 120px; }
+        }
+            /* Added for P-023 to P-025 */
+        .eyebrow { display:block; font-size:0.8rem; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase; font-weight:700; margin-bottom:0.5rem; }
+        .era-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:2rem 0; position:relative; }
+        .era { background:var(--secondary); border:1px solid var(--border); border-radius:14px; padding:1.5rem; position:relative; }
+        .era .era-when { font-size:0.8rem; color:var(--gold); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; }
+        .era h3 { font-size:1.15rem; margin:0.4rem 0 0.6rem; color:var(--text); }
+        .era p { font-size:0.9rem; margin:0; line-height:1.6; }
+        .era-grid.three { grid-template-columns:repeat(3,1fr); }
+        .era.now { border-color:var(--accent); background:linear-gradient(160deg, rgba(6,182,212,0.12), var(--secondary)); }
+
+        .sysmap { display:grid; grid-template-columns:1fr 1.15fr 1fr 1fr; gap:0.9rem; background:var(--secondary); border:1px solid var(--border); border-radius:16px; padding:1.75rem; margin:2rem 0 1rem; }
+        .sys-col h4 { font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.75rem; font-family:'Inter',sans-serif; font-weight:700; }
+        .sys-node { background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:0.6rem 0.8rem; margin-bottom:0.5rem; font-size:0.85rem; color:var(--text); line-height:1.4; }
+        .sys-node small { display:block; color:var(--text-muted); font-size:0.75rem; }
+        .sys-col.runs .sys-node { border-color:rgba(6,182,212,0.45); background:rgba(6,182,212,0.07); }
+        .sys-col.app .sys-node { border-color:rgba(251,191,36,0.4); background:rgba(251,191,36,0.06); }
+        .sys-col.out .sys-node { border-style:dashed; }
+        .sys-foot { text-align:center; color:var(--text-muted); font-size:0.9rem; margin-bottom:3rem; }
+        .sys-foot strong { color:var(--gold); font-weight:600; }
+
+        .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin:2rem 0; }
+        .story { background:var(--secondary); border:1px solid var(--border); border-radius:16px; padding:1.6rem; display:flex; flex-direction:column; gap:0.85rem; }
+        .story h3 { font-size:1.1rem; color:var(--text); }
+        .story .lbl { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; color:var(--text-muted); display:block; margin-bottom:0.2rem; }
+        .story p { font-size:0.92rem; margin:0; line-height:1.65; }
+        .story .fix { border-top:1px solid var(--border); padding-top:0.85rem; }
+        .story .fix .lbl { color:var(--accent); }
+        .story .fix p { color:var(--text); }
+
+        .principles { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:2rem 0; }
+        .principle { background:var(--secondary); border:1px solid var(--border); border-radius:14px; padding:1.35rem; }
+        .principle .num { font-family:'Space Grotesk',sans-serif; color:var(--gold); font-weight:700; font-size:0.85rem; }
+        .principle h3 { font-size:1rem; margin:0.35rem 0 0.5rem; color:var(--text); }
+        .principle p { font-size:0.86rem; margin:0; line-height:1.6; }
+
+        .flow-note { text-align:center; color:var(--text-muted); font-size:0.9rem; margin-top:1.25rem; }
+        .flow-step.gold { background:rgba(251,191,36,0.1); border-color:var(--gold); color:var(--gold); }
+        .flow-step.stop { background:rgba(148,163,184,0.08); border-color:var(--text-muted); color:var(--text-muted); border-style:dashed; }
+        .flow-label { font-size:0.8rem; color:var(--text-muted); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin:0 0 1rem; text-align:center; }
+        .flow-container + .flow-container { margin-top:1rem; }
+
+        .related { display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1rem; }
+        .related a { color:var(--accent); text-decoration:none; border:1px solid rgba(6,182,212,0.35); border-radius:9999px; padding:0.4rem 1rem; font-size:0.9rem; }
+        .related a:hover { background:rgba(6,182,212,0.1); }
+
+        @media (max-width: 1000px) {
+            .era-grid, .principles { grid-template-columns:repeat(2,1fr); }
+            .sysmap { grid-template-columns:1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .era-grid, .era-grid.three, .principles, .story-grid, .sysmap { grid-template-columns:1fr; }
+            .flow-step { white-space:normal; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="back-link">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back to Portfolio
+            </a>
+            <span class="logo">CEA</span>
+        </div>
+    </nav>
+
+    <section class="case-hero">
+        <div class="container">
+            <div class="case-meta">
+                <span class="case-id">P-023</span>
+                <span class="case-tag">AI Agents</span><span class="case-tag">Systems Architecture</span>
+            </div>
+            <h1>AI Operations Desk</h1>
+            <p class="case-headline">Sixteen scheduled Claude runs take the routine inbox, calendar and follow-up work off a team and hand it back as drafts, holds and one-tap decisions. People stop doing the busywork and only make the decisions.</p>
+        </div>
+    </section>
+
+    <section class="case-content">
+        <div class="container">
+
+            <div class="stats-grid reveal">
+                <div class="stat-card"><span class="stat-number">16</span><span class="stat-label">Scheduled AI runs live</span></div><div class="stat-card"><span class="stat-number">50+</span><span class="stat-label">Custom Claude skills behind them</span></div><div class="stat-card"><span class="stat-number">~32</span><span class="stat-label">Idle night runs cut per day by a cheap gate</span></div><div class="stat-card"><span class="stat-number">0</span><span class="stat-label">Replies sent without a person checking</span></div>
+            </div>
+
+<figure style="margin:0 0 4rem;"><img src="../assets/images/project-023-ai-executive-manager.webp" alt="A team Slack channel showing an AI calendar update with its reason, a yes/no question a person answered, and a strip of AI runs that started from that answer" style="width:100%;border-radius:20px;border:1px solid var(--border);display:block;"><figcaption style="color:var(--text-muted);font-size:.9rem;margin-top:.75rem;">Sample data. Names and messages are illustrative.</figcaption></figure>
+
+            <div class="section reveal">
+                <h2>The Problem</h2>
+                <p>A US coaching firm runs on its inbox and calendar. Keeping up with them was a full-time job for a person: sorting mail, offering meeting times, drafting replies, sending call reminders and preparing briefs before every session. Hours a day went into work that followed the same rules every time.</p>
+                <p>The first automations (<a href="case-study-p019.html" style="color:var(--accent)">P-019</a>, <a href="case-study-p020.html" style="color:var(--accent)">P-020</a>) moved data reliably, but every step still waited for someone to press a button. The goal became clearer: people should only make decisions, and the AI should do everything else, without ever sending something a person has not checked.</p>
+            </div>
+
+            <div class="section reveal">
+                <h2>Four Generations in Four Months</h2>
+                <p>None of it was designed up front. Each generation replaced the weakest part of the one before it.</p>
+                <div class="era-grid">
+                    <div class="era"><span class="era-when">August</span><h3>Pipelines</h3><p>n8n workflows on Notion databases for scheduling, session overviews, calendar mirroring and attendance. Reliable, but a person started every step.</p></div>
+                    <div class="era"><span class="era-when">September</span><h3>Judgment as skills</h3><p>The team&#39;s judgment written down as Claude skills: when to offer times, whose voice a reply goes out in, what a reminder must say, what must never leave the building.</p></div>
+                    <div class="era now"><span class="era-when">October to November</span><h3>Runs on their own</h3><p>The skills started running in the cloud every hour, with a web app as their control plane that starts a run the moment someone answers.</p></div>
+                    <div class="era"><span class="era-when">December</span><h3>Packaged</h3><p>The same judgment split into skills a substitute can run, then into plugins anyone on a team can install. See <a href="case-study-p024.html" style="color:var(--accent)">P-024</a>.</p></div>
+                </div>
+            </div>
+
+            <div class="section reveal">
+                <h2>How the Pieces Connect</h2>
+                <p>Work arrives in several inboxes and channels. Claude runs read them on a schedule, or the moment the control app starts them, do the work through the skills, and record everything in the app. What comes out is always something a person can check first.</p>
+                <div class="sysmap">
+                    <div class="sys-col">
+                        <h4>Where work arrives</h4>
+                        <div class="sys-node">owner&#39;s inbox<small>shared team inbox</small></div>
+                        <div class="sys-node">Assistant&#39;s Gmail<small>external scheduling</small></div>
+                        <div class="sys-node">Google Calendar<small>main + tentative holds</small></div>
+                        <div class="sys-node">Slack channel<small>questions from the team</small></div>
+                        <div class="sys-node">Business texts<small>read-only, see P-025</small></div>
+                        <div class="sys-node">CRM, notes, recruiting</div>
+                    </div>
+                    <div class="sys-col runs">
+                        <h4>Claude runs (cloud)</h4>
+                        <div class="sys-node">Hourly<small>inbox triage, calendar watch, team questions, new-contact check</small></div>
+                        <div class="sys-node">Every 2 hours<small>inbox upkeep</small></div>
+                        <div class="sys-node">When a person answers<small>scheduling worker, reply drafter</small></div>
+                        <div class="sys-node">Weekday mornings<small>prep, backstop sweep, housekeeping</small></div>
+                        <div class="sys-node">Weekly<small>QA auditor, attendance reasons</small></div>
+                    </div>
+                    <div class="sys-col app">
+                        <h4>Control app</h4>
+                        <div class="sys-node">Switches + heartbeats<small>On, Dry run, Paused</small></div>
+                        <div class="sys-node">Decision cards<small>Approve, Note, Obsolete</small></div>
+                        <div class="sys-node">Scheduling queue<small>one row per meeting</small></div>
+                        <div class="sys-node">Every message logged</div>
+                        <div class="sys-node">Shift brief + QA findings</div>
+                        <div class="sys-node">Slack outbox<small>exact text, queued</small></div>
+                    </div>
+                    <div class="sys-col out">
+                        <h4>What comes out</h4>
+                        <div class="sys-node">Drafts in the owner&#39;s voice</div>
+                        <div class="sys-node">Drafts in the assistant&#39;s voice</div>
+                        <div class="sys-node">Tentative holds</div>
+                        <div class="sys-node">One status label per thread</div>
+                        <div class="sys-node">Slack posts with reasons</div>
+                        <div class="sys-node">CRM fields, only when empty</div>
+                        <div class="sys-node">Filled meeting briefs</div>
+                    </div>
+                </div>
+                <p class="sys-foot">A person reviews and sends. <strong>The one exception:</strong> the invite for a time the other side clearly picked.</p>
+            </div>
+
+            <div class="section reveal">
+                <h2>Anatomy of One Run</h2>
+                <div class="flow-container">
+                    <div class="flow-diagram">
+                        <span class="flow-step gold">Something fires</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">Gate</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">Core rules</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">Run skill: reconcile, then work</span><span class="flow-arrow">→</span>
+                        <span class="flow-step">Writes</span><span class="flow-arrow">→</span>
+                        <span class="flow-step gold">Heartbeat + log</span>
+                    </div>
+                    <p class="flow-note">Off-hours or nothing new? The gate stops the run for a few hundred tokens and leaves one log row. A full run costs 18,000 to 35,000.</p>
+                </div>
+                <table class="phase-table">
+                    <tr><td>Something fires</td><td>A schedule, a Run now button, a person answering a card, someone posting a question in Slack, or a calendar change.</td></tr>
+                    <tr><td>Gate</td><td>Reads the owner&#39;s clock (it finds the time zone from a travel block on the calendar) and stops the run outside 6 AM to 10 PM local time. Event-driven lanes also stop when nothing changed in the last hour. Adding it cut about 32 night runs a day.</td></tr>
+                    <tr><td>Core rules</td><td>One config holds every ID, threshold and switch, the boundaries, and who may write what. Each run states the core version it needs; a mismatch stops the run and opens an outage row instead of running on the wrong rules.</td></tr>
+                    <tr><td>Reconcile first</td><td>Before any new work, the run reads what people already sent, decided or answered, and closes what is settled. That rule came from runs nudging items someone had already answered.</td></tr>
+                    <tr><td>Writes + heartbeat</td><td>Drafts, holds, labels, cards and queued Slack text, then a heartbeat and a log line, even for a quiet stop, so a silent run is never mistaken for a healthy one.</td></tr>
+                </table>
+            </div>
+
+            <div class="section reveal">
+                <h2>The Runs</h2>
+                <p>One shared core plus one skill per job, so each run is cheaper, faster, and fails on its own. Every table, calendar and inbox has exactly one run allowed to write to it.</p>
+                <table class="phase-table">
+                    <tr><td>Inbox triage</td><td>Hourly. Routes every new message to scheduling, a card or a logged reason, gives each thread one status label, and pings people only for urgent items. Opens a heads-up when someone asks to change a meeting in the next 48 hours.</td></tr>
+                    <tr><td>Calendar watch</td><td>Hourly. Posts every new booking, move and cancellation to the team&#39;s Slack channel with the reason, and flags reminders and briefs a move made stale.</td></tr>
+                    <tr><td>Scheduling worker</td><td>Starts when a person answers. Owns the scheduling queue: three slots on three days checked on the live calendar, both time zones, buffers and travel time, holds placed and removed, and the invite once a time is clearly picked.</td></tr>
+                    <tr><td>Reply drafter</td><td>Starts when a person answers. Every non-scheduling reply, in the right voice: owner-voice drafts wait for approval in the control app, assistant-voice drafts wait in Gmail.</td></tr>
+                    <tr><td>Team questions</td><td>Starts when someone posts. Answers in Slack within minutes with sourced answers, drafts or a scheduling ticket. Ran on dry run for 18 days before it went live.</td></tr>
+                    <tr><td>Mornings</td><td>Weekdays. Call reminders, brief filling, a 10-day backstop sweep of every inbox, the week&#39;s risks, and the day&#39;s shift brief.</td></tr>
+                    <tr><td>New-contact check</td><td>Hourly. Works out who each new CRM contact is and how the firm met them, and fills the mandatory fields it can prove, only when they are empty.</td></tr>
+                    <tr><td>QA auditor</td><td>Weekly. Compares what the runs did with what actually happened and files at most three findings, each with a proposed fix.</td></tr>
+                </table>
+            </div>
+
+            <div class="section reveal">
+                <h2>Eight Rules It Runs On</h2>
+                <div class="principles">
+                    <div class="principle"><span class="num">01</span><h3>Config in one place</h3><p>Every ID, label and threshold lives in one config block. Handing the desk to someone else means changing the config, not the logic.</p></div>
+                    <div class="principle"><span class="num">02</span><h3>Drafts only</h3><p>No run sends email, adds a guest or moves an event on its own, except the invite for a clearly picked time.</p></div>
+                    <div class="principle"><span class="num">03</span><h3>One writer per thing</h3><p>Two runs never draft the same reply or place the same hold, and any wrong value traces back to one run.</p></div>
+                    <div class="principle"><span class="num">04</span><h3>Reconcile before working</h3><p>Read what people already did, and re-check for an existing row right before creating one.</p></div>
+                    <div class="principle"><span class="num">05</span><h3>Fail loudly</h3><p>Version checks, heartbeats, outage rows and alerts when a run goes quiet. Logs hold counted numbers, never estimates.</p></div>
+                    <div class="principle"><span class="num">06</span><h3>Dry run, then live</h3><p>Every feature ships writing its output on a card. It goes live only after a person has checked it.</p></div>
+                    <div class="principle"><span class="num">07</span><h3>Spend where judgment is</h3><p>A smaller model for sorting and watching, the strongest for drafting, mornings and QA.</p></div>
+                    <div class="principle"><span class="num">08</span><h3>Incidents become rules</h3><p>A history file records why each rule exists. Every Obsolete click is a QA finding, and rule changes wait for a person.</p></div>
+                </div>
+            </div>
+
+            <div class="section reveal">
+                <h2>What We Saw vs What Was Happening</h2>
+                <p>Each of these started as one real thread going wrong. Each is now a rule.</p>
+                <div class="story-grid">
+                    <div class="story"><h3>Reminders with dead links</h3><div><span class="lbl">What we saw</span><p>Call reminders reached clients with meeting links that had stopped working hours before the call.</p></div><div><span class="lbl">What was happening</span><p>The mail connector wraps every link in a redirect when it saves a draft, and that redirect expires exactly 24 hours later.</p></div><div class="fix"><span class="lbl">The rule now</span><p>Every reminder is written fresh with the link typed from the event, and any unsent reminder whose link would expire before the call is recreated.</p></div></div>
+                    <div class="story"><h3>A client who &quot;declined four times&quot;</h3><div><span class="lbl">What we saw</span><p>The calendar showed one client declining session after session.</p></div><div><span class="lbl">What was happening</span><p>They were reschedules agreed in advance with the client&#39;s assistant, plus cancellations from our side. The calendar only shows the residue.</p></div><div class="fix"><span class="lbl">The rule now</span><p>A decline is never read as the client&#39;s choice until sent mail with the client and their assistant has been checked.</p></div></div>
+                    <div class="story"><h3>A request that never reached the owner</h3><div><span class="lbl">What we saw</span><p>A client asked overnight to switch a video call to a phone call. The call went ahead on video.</p></div><div><span class="lbl">What was happening</span><p>The request was routed to the assistant&#39;s queue, and calendar watch had nothing to post because the event itself never changed.</p></div><div class="fix"><span class="lbl">The rule now</span><p>Any request that changes a meeting in the next 48 hours opens a heads-up that is posted first, whoever owes the action.</p></div></div>
+                    <div class="story"><h3>Overnight mail skipped</h3><div><span class="lbl">What we saw</span><p>The first run of the day skipped mail that had arrived overnight.</p></div><div><span class="lbl">What was happening</span><p>Runs were moving reading positions they did not own. One set the calendar position back nine hours.</p></div><div class="fix"><span class="lbl">The rule now</span><p>Only the owning run moves its position, and every run re-reads the newest value right before writing.</p></div></div>
+                    <div class="story"><h3>An agenda that talked about the client to the client</h3><div><span class="lbl">What we saw</span><p>A session agenda emailed to a client mentioned, in the third person, a proposal the client still owed.</p></div><div><span class="lbl">What was happening</span><p>Agenda sections are copied word for word into outbound email, so internal notes written there shipped.</p></div><div class="fix"><span class="lbl">The rule now</span><p>Outbound sections are written to the client in second person. Internal notes live only where the automation never reads.</p></div></div>
+                    <div class="story"><h3>Posts under the wrong name</h3><div><span class="lbl">What we saw</span><p>Two Slack posts reached the team under the builder&#39;s own name instead of the assistant&#39;s.</p></div><div><span class="lbl">What was happening</span><p>The run that posted them ran on the builder&#39;s account, so Slack showed the builder&#39;s name.</p></div><div class="fix"><span class="lbl">The rule now</span><p>No run posts to Slack. Each queues its exact text in an outbox, and one small task on the assistant&#39;s own account sends it word for word.</p></div></div>
+                </div>
+            </div>
+
+            <div class="section reveal">
+                <h2>Tools &amp; Technologies</h2>
+                <div class="tools-list">
+                    <span class="tool-item">Claude scheduled tasks</span><span class="tool-item">Claude skills</span><span class="tool-item">Claude Code</span><span class="tool-item">Next.js</span><span class="tool-item">Supabase</span><span class="tool-item">Vercel</span><span class="tool-item">Slack</span><span class="tool-item">Missive</span><span class="tool-item">Gmail</span><span class="tool-item">Google Calendar</span><span class="tool-item">HubSpot</span><span class="tool-item">Notion</span><span class="tool-item">n8n</span>
+                </div>
+            </div>
+
+            <div class="outcome-box reveal">
+                <h3>
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Outcome &amp; Impact
+                </h3>
+                <ul>
+                    <li><strong>Hours back every day:</strong> triage, scheduling, drafting, reminders and briefs are prepared before anyone asks, so people spend their time on decisions and clients.</li>
+                    <li><strong>Instant, not hourly:</strong> answering a card or posting a question starts the matching run in seconds.</li>
+                    <li><strong>Answers in minutes, not hours:</strong> every calendar change explained in Slack, and questions answered there with sources.</li>
+                    <li><strong>Low risk to adopt:</strong> drafts only, one writer per thing, and every new feature proven on dry run first.</li>
+                    <li><strong>Gets better every week:</strong> each mistake becomes a written rule, and a weekly QA run finds the next ones.</li>
+                    <li><strong>Status:</strong> live with 16 scheduled runs (December 2026). Next step: moving the runs onto a dedicated runner so they no longer share one account&#39;s usage limit.</li>
+                </ul>
+                <div class="related"><a href="case-study-p022.html">P-022 · The control app</a><a href="case-study-p024.html">P-024 · Packaged as plugins</a><a href="case-study-p025.html">P-025 · Phone line + texts</a></div>
+            </div>
+
+            <div class="case-cta reveal">
+                <h3>Ready to Automate Your Operations?</h3>
+                <p>Let's build intelligent systems that eliminate manual work and scale without headcount.</p>
+                <div>
+                    <a href="../index.html#contact" class="btn">
+                        Start a Project
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                    <a href="../index.html#projects" class="btn btn-secondary">View More Projects</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Emmanuelle Agustin. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+            if (!isTouchDevice) {
+                const cursor = document.querySelector('.cursor');
+                const follower = document.querySelector('.cursor-follower');
+                let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0, followerX = 0, followerY = 0;
+                document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+                function animateCursor() {
+                    cursorX += (mouseX - cursorX) * 0.2; cursorY += (mouseY - cursorY) * 0.2;
+                    followerX += (mouseX - followerX) * 0.1; followerY += (mouseY - followerY) * 0.1;
+                    cursor.style.left = cursorX + 'px'; cursor.style.top = cursorY + 'px';
+                    follower.style.left = (followerX - 10) + 'px'; follower.style.top = (followerY - 10) + 'px';
+                    requestAnimationFrame(animateCursor);
+                }
+                animateCursor();
+                document.querySelectorAll('a, button, .stat-card').forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+                });
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
