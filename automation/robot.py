@@ -103,9 +103,9 @@ def words(lanes):
 
 
 def draw(T):
-    S = 1600; im = Image.open(ROOT / 'versions/assets/img/smile-cut.webp').convert('RGBA'); im = im.resize((S, round(S * im.height / im.width)), Image.LANCZOS); W, H = im.size
+    S = 2400; im = Image.open(ROOT / 'versions/assets/img/portrait-cut.webp').convert('RGBA'); im = im.resize((S, round(S * im.height / im.width)), Image.LANCZOS); W, H = im.size
     a = np.asarray(im).astype(np.float32); lum = (a[..., :3] @ np.array([.3, .59, .11], np.float32))
-    al = np.asarray(im.getchannel('A').filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(1.4))).astype(np.float32) / 255
+    al = np.asarray(im.getchannel('A').filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1))).astype(np.float32) / 255
     g = np.asarray(ImageOps.autocontrast(Image.fromarray(lum.astype('uint8')).filter(ImageFilter.UnsharpMask(55, 42, 0)).filter(ImageFilter.UnsharpMask(6, 45, 0)), cutoff=1.5, mask=Image.fromarray(((al > .8) * 255).astype('uint8')))).astype(np.float32) / 255
     G = g ** 1.05; col = np.stack([lo + (hi - lo) * G for lo, hi in ((5, 84), (12, 196), (36, 244))], 2).astype('uint8')
     base = Image.fromarray(col, 'RGB'); d = ImageDraw.Draw(base, 'RGBA'); f = ImageFont.truetype(str(ROOT / 'automation/mono.ttf'), 14); cw, ch, k = 8.4, 12.4, 0
@@ -116,8 +116,8 @@ def draw(T):
                 b = float(g[max(0, v - 5):v + 6, max(0, u - 4):u + 5].mean()); t = T[k % len(T)]; k += 1
                 if t != ' ': d.text((q * cw, r * ch - 2), t, font=f, fill=(int(70 + 185 * b), int(170 + 85 * b), 255, int(255 * (.13 + .87 * b ** 1.3))))
     res = base.convert('RGBA'); res.putalpha(Image.fromarray((al * 255).astype('uint8')))
-    res.resize((1100, round(1100 * H / W)), Image.LANCZOS).save(OUT / 'portrait.webp', quality=74, method=6)
-    bg = Image.new('RGBA', res.size, (10, 14, 39, 255)); bg.alpha_composite(res); y, x = int(H * .29), int(W * .29); bg.convert('RGB').crop((x, y, x + 760, y + 500)).save(OUT / 'closeup.webp', quality=78, method=6)
+    res.resize((1650, round(1650 * H / W)), Image.LANCZOS).save(OUT / 'portrait.webp', quality=74, method=6)
+    bg = Image.new('RGBA', res.size, (10, 14, 39, 255)); bg.alpha_composite(res); y, x = int(H * .29), int(W * .36); bg.convert('RGB').crop((x, y, x + 760, y + 500)).save(OUT / 'closeup.webp', quality=78, method=6)
     return k
 
 
