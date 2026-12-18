@@ -92,10 +92,12 @@ def count(posts):
 
 def words(lanes):
     """The text the portrait is typed from: job titles and the things they asked for."""
+    def clean(t):                                    # "Growth Lead (m/w/d) - Job 12345" becomes "growth lead"
+        t = re.split(r'\s[-|\u2013\u2014:]\s|[(\[,|]', t)[0]; return ' '.join(w for w in t.split() if not re.search(r'\d{2,}|/[a-z]/', w, re.I))[:48]
     out = []
     for i in range(400):
         for l in lanes.values():
-            if i < len(l['titles']): out.append(l['titles'][i])
+            if i < len(l['titles']): out.append(clean(l['titles'][i]))
             if i < len(l['asks']): out.append(l['asks'][i][0])
     s = re.sub(r'[^a-z0-9+&/ ]', ' ', ' '.join(out).lower()); return re.sub(r'\s+', ' ', s).strip() + ' '
 
