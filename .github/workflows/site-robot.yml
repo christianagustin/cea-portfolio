@@ -1,0 +1,43 @@
+name: Site robot
+on:
+  schedule:
+    - cron: '23 4,10,16,22 * * *'   # four times a day, UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['automation/**', '.github/workflows/site-robot.yml']
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency: site-robot
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install Pillow and NumPy
+        run: pip install --quiet pillow numpy
+      - name: Fetch the last result
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          if git fetch --depth 1 origin live; then git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/out"; fi
+      - name: Run the robot
+        run: python automation/robot.py "$RUNNER_TEMP/out"
+      - name: Publish to the live branch
+        run: |
+          cd "$RUNNER_TEMP/out" && git init -q -b live && git add -A
+          git -c user.name='Site robot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Run ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" live
+      - name: Open an issue if a link broke
+        run: |
+          test -f broken.md || exit 0
+          n=$(gh issue list --search 'in:title "Broken links"' --state open --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file broken.md; else gh issue create --title 'Broken links' --body-file broken.md; fi
+      - name: Keep the schedule switched on
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/site-robot.yml/enable"

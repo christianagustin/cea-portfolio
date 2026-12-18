@@ -1,0 +1,282 @@
+[
+[
+"AI agents",
+"ai agents?|agentic|autonomous agents?|ai automations?|ai workflows?|ai systems?|ai tools?|ai solutions?|generative ai|gen ?ai|llms?|large language models?",
+"16",
+"scheduled AI runs built for a Silicon Valley CEO’s office",
+"../../case-studies/case-study-p023.html"
+],
+[
+"Claude",
+"claude(?: code)?|anthropic|mcp",
+"50+",
+"custom Claude skills, plus two plugins a team can install",
+"../../case-studies/case-study-p024.html"
+],
+[
+"OpenAI",
+"openai|gpt(?:-?\\d\\w*)?|chatgpt",
+"24/7",
+"AI recruiter running on GPT-4o, for under ₱1 a chat",
+"../../case-studies/case-study-p016.html"
+],
+[
+"n8n",
+"n8n",
+"24+",
+"workflows built for sales, operations, marketing and content",
+"../../case-studies/case-study-p006.html"
+],
+[
+"Zapier",
+"zapier",
+"Yes",
+"it’s in my toolkit, though most of my published builds use n8n",
+""
+],
+[
+"Workflow automation",
+"workflow automations?|automate|automations?|automating|process improvements?|streamlin\\w+|repetitive|manual (?:work|tasks?|processes)|workflows?",
+"30 to 2 min",
+"to research one sales lead",
+"../../case-studies/case-study-p003.html"
+],
+[
+"Prompting and AI quality",
+"prompt(?:ing| engineering|s)?|evals?|evaluations?|hallucinations?|guardrails?|quality assurance|qa",
+"8",
+"hallucination checks on every AI summary",
+"../../case-studies/case-study-p020.html"
+],
+[
+"Human review",
+"human[- ]in[- ]the[- ]loop|approvals?|responsible ai|governance|oversight",
+"0",
+"messages sent without a person in the CEO’s office",
+"../../case-studies/case-study-p022.html"
+],
+[
+"Chatbots",
+"chat ?bots?|conversational(?: ai)?|messenger|whatsapp",
+"3",
+"WhatsApp agents that qualify leads and follow up",
+"../../case-studies/case-study-p002.html"
+],
+[
+"Knowledge bases",
+"knowledge bases?|documentation|sops?|playbooks?",
+"Approved",
+"answers only: my AI recruiter replies from a checked knowledge base",
+"../../case-studies/case-study-p016.html"
+],
+[
+"CRM and Salesforce",
+"crms?|salesforce|lead routing|revenue operations|revops|sales operations",
+"<60 sec",
+"from ad click to a Salesforce record, assigned to the right person",
+"../../case-studies/case-study-p006.html"
+],
+[
+"HubSpot",
+"hubspot",
+"Yes",
+"it’s in my toolkit. Ask me how I’ve used it",
+""
+],
+[
+"Lead generation",
+"lead gen(?:eration)?|prospecting|outbound|pipeline|enrichment|leads",
+"300",
+"enriched leads a run, for about $0.50",
+"../../case-studies/case-study-p009.html"
+],
+[
+"Dashboards and reporting",
+"dashboards?|reporting|reports?|analytics|kpis?|insights|data analysis",
+"21 tabs",
+"turned into one live dashboard that refreshes every hour",
+"../../case-studies/case-study-p018.html"
+],
+[
+"BigQuery and Looker",
+"bigquery|looker(?: studio)?",
+"Yes",
+"both are in my toolkit",
+""
+],
+[
+"APIs and integrations",
+"apis?|webhooks?|integrations?|integrate|integrating",
+"36,118",
+"files moved between Zoom and Box through their APIs",
+"../../case-studies/case-study-p021.html"
+],
+[
+"Web apps",
+"next\\.?js|node(?:\\.?js)?|javascript|supabase|full[- ]stack|web apps?|internal tools?",
+"1",
+"control app built in Next.js and Supabase for an AI assistant",
+"../../case-studies/case-study-p022.html"
+],
+[
+"Servers",
+"docker|linux|vps|self[- ]hosted|servers?|deployments?",
+"3.04 TB",
+"moved by an always-on server I built",
+"../../case-studies/case-study-p021.html"
+],
+[
+"Scheduling and calendars",
+"calendars?|scheduling|meeting prep|meetings",
+"3",
+"ranked time slots offered for each request",
+"../../case-studies/case-study-p019.html"
+],
+[
+"Executive support",
+"executive assistants?|executive support|chief of staff|c-suite|executives?|ceo|founders?|leadership team",
+"6 months",
+"reporting to a Silicon Valley CEO and working with him every day",
+"../../case-studies/case-study-p023.html"
+],
+[
+"Inbox management",
+"inbox(?:es)?|email management|correspondence|email drafts?",
+"Daily",
+"inbox triage and drafting, first by hand and then with AI",
+"../../case-studies/case-study-p023.html"
+],
+[
+"Slack",
+"slack",
+"1",
+"Slack message becomes a calendar block",
+"../../case-studies/case-study-p013.html"
+],
+[
+"Notion",
+"notion",
+"6",
+"connected workflows running on one Notion database",
+"../../case-studies/case-study-p019.html"
+],
+[
+"Spreadsheets",
+"google sheets|excel|spreadsheets?",
+"0",
+"VLOOKUPs run by people after I automated the mastersheet",
+"../../case-studies/case-study-p011.html"
+],
+[
+"Phone and SMS",
+"twilio|sms|voip|telephony",
+"$0",
+"in new subscriptions for a business phone line",
+"../../case-studies/case-study-p025.html"
+],
+[
+"Recruiting",
+"recruit(?:ing|ment|ers?)|talent acquisition|applicants?|candidate pipeline|ats",
+"1,200+",
+"candidates routed with no retyping",
+"../../case-studies/case-study-p017.html"
+],
+[
+"Paid social ads",
+"meta ads?|facebook ads?|instagram ads?|paid (?:social|media|ads|acquisition|campaigns?)|media buy(?:er|ing)|performance marketing|ad campaigns?|advertising|campaigns?",
+"7.4x",
+"ROI in Hong Kong, and 5.4x in Singapore",
+"../../marketing.html"
+],
+[
+"TikTok ads",
+"tik ?tok(?: ads?)?",
+"Led",
+"TikTok for an ecommerce brand, alongside Meta, PR and email",
+"../../marketing.html"
+],
+[
+"Cost per lead and ROAS",
+"roas|roi|cpa|cpl|cac|cost per (?:lead|acquisition)|unit economics|conversion rates?|cro|conversions?",
+"-85%",
+"cost per lead in Singapore, from $62 to about $9",
+"../../marketing.html"
+],
+[
+"Funnels and webinars",
+"funnels?|webinars?|landing pages?",
+"9.6x",
+"best month, from a webinar funnel",
+"../../marketing.html"
+],
+[
+"Testing",
+"a/b test(?:s|ing)?|experiment(?:s|ation)?|creative testing|split test(?:s|ing)?",
+"128x",
+"return for a coaching business after getting the offer and audience right",
+"../../marketing.html"
+],
+[
+"SEO and content",
+"seo|aeo|content (?:marketing|strategy|creation)|copywriting|blog(?:s|ging)?|articles?",
+"2",
+"languages written, checked and revised by one AI pipeline",
+"../../case-studies/case-study-p004.html"
+],
+[
+"Email marketing",
+"klaviyo|email marketing|lifecycle|newsletters?",
+"Led",
+"email for an ecommerce brand",
+"../../marketing.html"
+],
+[
+"Ecommerce",
+"e-?commerce|dtc|d2c|shopify|online store",
+"PHP 2M",
+"a month for an ecommerce brand, four months running",
+"../../marketing.html"
+],
+[
+"Growth",
+"growth(?: marketing)?|scale|scaling|revenue|customer acquisition",
+"10x",
+"monthly revenue for a bedsheet brand in six weeks",
+"../../marketing.html"
+],
+[
+"Team leadership",
+"team lead(?:er)?|manage a team|lead a team|people management|leading a team|managing a team|direct reports",
+"4",
+"people on the marketing team I led",
+"../../marketing.html"
+],
+[
+"Training and handover",
+"onboarding|enablement|train(?:ing)?(?: the team| teams| staff)|adoption|change management",
+"2",
+"plugins that set themselves up for a new person",
+"../../case-studies/case-study-p024.html"
+],
+[
+"Remote work",
+"remote(?:ly)?|distributed|async(?:hronous)?|work from home",
+"3 countries",
+"I’ve worked with teams in the US, Singapore and Hong Kong, from the Philippines",
+""
+],
+[
+"Video and creative",
+"video(?:s| editing| production)?|storytelling|creative direction|filmmak(?:er|ing)",
+"3rd",
+"nationwide in a national film festival",
+"../08-long-way-here/index.html"
+],
+[
+"IT degree",
+"bachelor\\S*(?: degree)?|degree|computer science|information technology",
+"Yes",
+"IT degree with a web development focus",
+"../10-one-page/index.html"
+]
+]
