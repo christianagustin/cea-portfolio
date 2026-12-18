@@ -18,8 +18,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
       - name: Install Pillow and NumPy
         run: pip install --quiet pillow numpy
@@ -34,10 +34,11 @@ jobs:
           cd "$RUNNER_TEMP/out" && git init -q -b live && git add -A
           git -c user.name='Site robot' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Run ${{ github.run_number }}"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" live
-      - name: Open an issue if a link broke
+      - name: Open a ticket if a link broke, close it once fixed
         run: |
-          test -f broken.md || exit 0
           n=$(gh issue list --search 'in:title "Broken links"' --state open --json number --jq '.[0].number')
-          if [ -n "$n" ]; then gh issue edit "$n" --body-file broken.md; else gh issue create --title 'Broken links' --body-file broken.md; fi
+          if [ -f broken.md ]; then
+            if [ -n "$n" ]; then gh issue edit "$n" --body-file broken.md; else gh issue create --title 'Broken links' --body-file broken.md; fi
+          elif [ -n "$n" ]; then gh issue close "$n" --comment 'All links work again.'; fi
       - name: Keep the schedule switched on
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/site-robot.yml/enable"

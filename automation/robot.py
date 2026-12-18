@@ -48,7 +48,7 @@ def jobicy():
 
 def himalayas():
     rows = []
-    for q in ('ai automation', 'workflow automation', 'growth marketing', 'paid media', 'executive assistant', 'chief of staff'):
+    for q in ('ai automation', 'workflow automation', 'n8n', 'ai operations', 'growth marketing', 'paid media', 'performance marketing', 'executive assistant', 'chief of staff'):
         d = get('https://himalayas.app/jobs/api/search?' + urllib.parse.urlencode({'q': q, 'sort': 'recent'}))
         rows += [(j.get('title'), j.get('companyName'), j.get('description') or j.get('excerpt')) for j in d.get('jobs', [])]; time.sleep(1)
     return rows
@@ -104,15 +104,15 @@ def draw(T):
     S = 1600; im = Image.open(ROOT / 'versions/assets/img/smile-cut.webp').convert('RGBA'); im = im.resize((S, round(S * im.height / im.width)), Image.LANCZOS); W, H = im.size
     a = np.asarray(im).astype(np.float32); lum = (a[..., :3] @ np.array([.3, .59, .11], np.float32))
     al = np.asarray(im.getchannel('A').filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(1.4))).astype(np.float32) / 255
-    g = np.asarray(ImageOps.autocontrast(Image.fromarray(lum.astype('uint8')), cutoff=1, mask=Image.fromarray(((al > .8) * 255).astype('uint8')))).astype(np.float32) / 255
-    G = g ** .85; col = np.stack([lo + (hi - lo) * G for lo, hi in ((6, 44), (13, 122), (38, 176))], 2).astype('uint8')
-    base = Image.fromarray(col, 'RGB'); d = ImageDraw.Draw(base, 'RGBA'); f = ImageFont.truetype(str(ROOT / 'automation/mono.ttf'), 16); cw, ch, k = 9.6, 14.2, 0
+    g = np.asarray(ImageOps.autocontrast(Image.fromarray(lum.astype('uint8')).filter(ImageFilter.UnsharpMask(55, 42, 0)).filter(ImageFilter.UnsharpMask(6, 45, 0)), cutoff=1.5, mask=Image.fromarray(((al > .8) * 255).astype('uint8')))).astype(np.float32) / 255
+    G = g ** 1.05; col = np.stack([lo + (hi - lo) * G for lo, hi in ((5, 84), (12, 196), (36, 244))], 2).astype('uint8')
+    base = Image.fromarray(col, 'RGB'); d = ImageDraw.Draw(base, 'RGBA'); f = ImageFont.truetype(str(ROOT / 'automation/mono.ttf'), 14); cw, ch, k = 8.4, 12.4, 0
     for r in range(int(H / ch)):
         for q in range(int(W / cw)):
             u, v = int(q * cw + cw / 2), int(r * ch + ch / 2)
             if u < W and v < H and al[v, u] > .5:
                 b = float(g[max(0, v - 5):v + 6, max(0, u - 4):u + 5].mean()); t = T[k % len(T)]; k += 1
-                if t != ' ': d.text((q * cw, r * ch - 2), t, font=f, fill=(int(90 + 165 * b), int(190 + 65 * b), 255, int(255 * min(1, .1 + 1.05 * b ** 1.15))))
+                if t != ' ': d.text((q * cw, r * ch - 2), t, font=f, fill=(int(70 + 185 * b), int(170 + 85 * b), 255, int(255 * (.13 + .87 * b ** 1.3))))
     res = base.convert('RGBA'); res.putalpha(Image.fromarray((al * 255).astype('uint8')))
     res.resize((1100, round(1100 * H / W)), Image.LANCZOS).save(OUT / 'portrait.webp', quality=74, method=6)
     bg = Image.new('RGBA', res.size, (10, 14, 39, 255)); bg.alpha_composite(res); y, x = int(H * .29), int(W * .29); bg.convert('RGB').crop((x, y, x + 760, y + 500)).save(OUT / 'closeup.webp', quality=78, method=6)
@@ -122,7 +122,7 @@ def draw(T):
 def check_links():
     n, bad, ext = 0, [], set()
     for p in ROOT.rglob('*.html'):
-        s = re.sub(r'<script.*?</script>', '', p.read_text('utf-8', 'ignore'), flags=re.S)
+        s = re.sub(r'<script.*?</script>', '', p.read_text('utf-8', 'ignore'), flags=re.S); s = re.sub(r'<link[^>]+rel="(?:preconnect|dns-prefetch)"[^>]*>', '', s)
         for u in re.findall(r'(?:href|src)="([^"]+)"', s):
             if u.startswith(('mailto:', 'tel:', 'data:', 'javascript:', '#')): continue
             n += 1
