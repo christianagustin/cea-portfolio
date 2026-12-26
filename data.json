@@ -1,0 +1,266 @@
+{
+ "ran_at": "2026-12-26T11:07:58Z",
+ "run": 31,
+ "run_url": "https://github.com/christianagustin/cea-portfolio/actions/runs/51938923869",
+ "trigger": "schedule",
+ "posts": 353,
+ "new_posts": 88,
+ "sources": [
+  {
+   "name": "Jobicy",
+   "url": "https://jobicy.com",
+   "posts": 100,
+   "ok": true
+  },
+  {
+   "name": "Himalayas",
+   "url": "https://himalayas.app",
+   "posts": 144,
+   "ok": true
+  },
+  {
+   "name": "Remotive",
+   "url": "https://remotive.com",
+   "posts": 11,
+   "ok": true
+  },
+  {
+   "name": "Remote OK",
+   "url": "https://remoteok.com",
+   "posts": 98,
+   "ok": true
+  }
+ ],
+ "lanes": {
+  "ai": {
+   "posts": 39,
+   "asks": [
+    [
+     "AI agents",
+     32
+    ],
+    [
+     "Workflow automation",
+     27
+    ],
+    [
+     "Remote work",
+     27
+    ],
+    [
+     "Growth",
+     26
+    ],
+    [
+     "Recruiting",
+     23
+    ],
+    [
+     "Dashboards and reporting",
+     20
+    ],
+    [
+     "APIs and integrations",
+     20
+    ],
+    [
+     "Prompting and AI quality",
+     19
+    ],
+    [
+     "Human review",
+     17
+    ],
+    [
+     "Claude",
+     16
+    ],
+    [
+     "Training and handover",
+     16
+    ],
+    [
+     "Servers",
+     14
+    ],
+    [
+     "n8n",
+     13
+    ],
+    [
+     "IT degree",
+     13
+    ],
+    [
+     "OpenAI",
+     12
+    ],
+    [
+     "Executive support",
+     12
+    ]
+   ]
+  },
+  "growth": {
+   "posts": 40,
+   "asks": [
+    [
+     "Dashboards and reporting",
+     37
+    ],
+    [
+     "Growth",
+     32
+    ],
+    [
+     "Paid social ads",
+     28
+    ],
+    [
+     "Workflow automation",
+     27
+    ],
+    [
+     "Lead generation",
+     24
+    ],
+    [
+     "Cost per lead and ROAS",
+     24
+    ],
+    [
+     "Recruiting",
+     23
+    ],
+    [
+     "Remote work",
+     22
+    ],
+    [
+     "CRM and Salesforce",
+     21
+    ],
+    [
+     "Funnels and webinars",
+     21
+    ],
+    [
+     "AI agents",
+     18
+    ],
+    [
+     "Training and handover",
+     16
+    ],
+    [
+     "Email marketing",
+     16
+    ],
+    [
+     "SEO and content",
+     16
+    ],
+    [
+     "Testing",
+     15
+    ],
+    [
+     "Scheduling and calendars",
+     14
+    ]
+   ]
+  },
+  "ceo": {
+   "posts": 29,
+   "asks": [
+    [
+     "Executive support",
+     28
+    ],
+    [
+     "Scheduling and calendars",
+     24
+    ],
+    [
+     "Dashboards and reporting",
+     20
+    ],
+    [
+     "Remote work",
+     20
+    ],
+    [
+     "Recruiting",
+     16
+    ],
+    [
+     "Workflow automation",
+     14
+    ],
+    [
+     "AI agents",
+     13
+    ],
+    [
+     "Growth",
+     13
+    ],
+    [
+     "Inbox management",
+     9
+    ],
+    [
+     "IT degree",
+     9
+    ],
+    [
+     "Knowledge bases",
+     9
+    ],
+    [
+     "Training and handover",
+     9
+    ],
+    [
+     "Human review",
+     8
+    ],
+    [
+     "Spreadsheets",
+     7
+    ],
+    [
+     "CRM and Salesforce",
+     6
+    ],
+    [
+     "Slack",
+     5
+    ]
+   ]
+  }
+ },
+ "typed": 15898,
+ "links": 596,
+ "pages": 43,
+ "broken": 0,
+ "steps": [
+  {
+   "name": "Read job posts",
+   "sec": 10.76
+  },
+  {
+   "name": "Count what they ask for",
+   "sec": 0.46
+  },
+  {
+   "name": "Redraw the portrait",
+   "sec": 3.88
+  },
+  {
+   "name": "Check every link",
+   "sec": 1.29
+  }
+ ],
+ "sec": 16.4
+}
