@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>P-011: Live Seller Mastersheet Populator | Christian Emmanuelle Agustin</title>
+    <meta name="description" content="An automated data pipeline that joins three separate business systems into a single, always-current mastersheet, replacing hours of daily VLOOKUP work...">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -104,6 +105,15 @@
             .detail-grid { grid-template-columns: 1fr; }
             .nav-container { padding: 0 1.5rem; }
             .phase-table td:first-child { width: 120px; }
+        }
+        /* phones: long words and the step names wrap instead of pushing the page sideways */
+        @media (max-width: 768px) {
+            .stats-grid > * { min-width: 0; }
+            .stat-card { padding: 1.25rem 0.75rem; }
+            .stat-card .stat-number { font-size: clamp(1.25rem, 6.5vw, 2rem); overflow-wrap: anywhere; }
+            .stat-card .stat-label { overflow-wrap: anywhere; }
+            .phase-table td { padding: 0.9rem 0.5rem; overflow-wrap: anywhere; }
+            .phase-table td:first-child { white-space: normal; width: 34%; }
         }
     </style>
 </head>
